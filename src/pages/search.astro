@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '全站搜索', href: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站搜索｜机场地图（airportmap.blog）"
+  description="使用 Pagefind 静态全文检索快速查找机场品牌档案、线路类型、代理协议、全平台客户端教程与故障排查方案。"
+  canonicalPath="/search/"
+  robots="noindex, follow"
+  pagefindIgnore={true}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <section class="article-surface" style="max-width:920px;margin:0 auto;">
+      <span class="badge" style="margin-bottom:8px;">Pagefind 静态全文检索</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.1rem);">全站内容搜索</h1>
+      <p style="margin:0 0 22px;color:var(--text-secondary);">
+        支持检索全站机场品牌档案、线路知识、IP 类型、协议教程、客户端配置与常见故障报错。
+      </p>
+
+      <div id="search-box"></div>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border-color);">
+        <strong style="display:block;margin-bottom:10px;font-size:0.9rem;">热门搜索建议：</strong>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill" data-quick-query="2026机场推荐">2026机场推荐</button>
+          <button type="button" class="filter-pill" data-quick-query="中转线路">中转线路</button>
+          <button type="button" class="filter-pill" data-quick-query="原生IP">原生IP</button>
+          <button type="button" class="filter-pill" data-quick-query="Clash Verge">Clash Verge</button>
+          <button type="button" class="filter-pill" data-quick-query="Shadowrocket">Shadowrocket</button>
+          <button type="button" class="filter-pill" data-quick-query="订阅失效">订阅失效</button>
+          <button type="button" class="filter-pill" data-quick-query="sing-box">sing-box</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const host = document.getElementById('search-box');
+      if (!host) return;
+
+      if (typeof PagefindUI === 'undefined') {
+        host.innerHTML =
+          '<div class="notice-box">站内搜索索引将在生产构建（<code>npm run build</code>）后自动生成。当前为开发预览模式，请先运行生产构建再测试全文检索。</div>';
+        return;
+      }
+
+      const ui = new PagefindUI({
+        element: '#search-box',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入关键词，例如：Clash Verge、中转机场、原生IP、订阅失效...',
+          zero_results: '未找到包含「[SEARCH_TERM]」的内容，请尝试更换更简短的关键词。',
+          many_results: '找到 [COUNT] 条包含「[SEARCH_TERM]」的结果',
+          one_result: '找到 1 条包含「[SEARCH_TERM]」的结果',
+          searching: '正在检索「[SEARCH_TERM]」...',
+          clear_search: '清空',
+          load_more: '加载更多结果',
+        },
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ) {
+        ui.triggerSearch(initialQ);
+      }
+
+      document.querySelectorAll('[data-quick-query]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-quick-query') || '';
+          ui.triggerSearch(q);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

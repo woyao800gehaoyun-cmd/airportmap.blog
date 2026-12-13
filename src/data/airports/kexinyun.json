@@ -1,0 +1,79 @@
+{
+  "slug": "kexinyun",
+  "name": "可信云",
+  "shortSummary": "2026机场推荐排名第 6 位。月付大流量梯度非常扎实：从 15 元/60G、25 元/150G、50 元/300G、100 元/600G 一路给到 200 元/1.2T（六家最高月度流量上限），支持优惠码 kxy80。",
+  "officialWebsite": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "registerUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "promoCode": "kxy80",
+  "featuredPlanNote": "月付高配推荐：基础版 25元/150G｜旗舰版 200元/1.2T",
+  "rankingReason": "可信云排在第六绝不意味着它不划算，而是受限于整体产品形态定位：它没有百元级限时年付小包，也没有不限时流量包，对轻度用户和应急备用场景的吸引力不如排在前面的光年梯和极连云；但如果你看重纯月付给量，可信云从 15 元/60G、25 元/150G、50 元/300G 到 200 元/1.2T 几乎每档都给足了流量（六家唯一给到 1.2T/月），再叠优惠码 kxy80，对中重度月付玩家相当友好。",
+  "reviewPath": "/reviews/kexinyun/",
+  "displayOrder": 6,
+  "plans": [
+    {
+      "planName": "月付小包",
+      "price": "15元/月（打折前）",
+      "trafficQuota": "60G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "基础版",
+      "price": "25元/月（打折前）",
+      "trafficQuota": "150G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付",
+      "recommended": true
+    },
+    {
+      "planName": "标准版",
+      "price": "50元/月（打折前）",
+      "trafficQuota": "300G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "专业版",
+      "price": "100元/月（打折前）",
+      "trafficQuota": "600G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "旗舰版",
+      "price": "200元/月（打折前）",
+      "trafficQuota": "1.2T/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    }
+  ],
+  "lineTypes": ["待核验"],
+  "protocols": ["待核验"],
+  "supportedClients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（具体以官网面板为准）"],
+  "ipTypes": ["待核验"],
+  "features": [
+    "全系月付给量慷慨：15 元给 60G、25 元给 150G、50 元给 300G",
+    "旗舰版 200 元给到 1.2T/月，是六家品牌中单月流量上限最高的档位",
+    "结算支持专属优惠码 kxy80，进一步降低单 GB 成本"
+  ],
+  "suitableFor": [
+    "每月稳定消耗 150G–1.2T 的纯月付中重度影音与多设备用户",
+    "想花 15 元起步拿到 60G（比常见 50G 多 20%）的务实月付用户"
+  ],
+  "pros": [
+    "同价位纯月付流量给得很足（15元/60G、25元/150G、50元/300G、200元/1.2T）",
+    "阶梯呈清晰倍数增长，算账直观",
+    "支持优惠码 kxy80"
+  ],
+  "cons": [
+    "缺少百元内限时年付小包及不限时按量流量包，轻度备用场景不够灵活",
+    "具体线路架构、协议清单与 IP 属性待核验"
+  ],
+  "officialSources": ["项目授权资料（2026-12-12 核对套餐、注册链接与优惠码 kxy80）"],
+  "verificationStatus": "部分核验",
+  "lastVerifiedDate": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "featuredInRecommend": true,
+  "allowPurchaseCta": true,
+  "notes": "项目授权排名第 6 位；价格均为打折前标价，结算时可使用优惠码 kxy80。"
+}

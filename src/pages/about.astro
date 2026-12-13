@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于我们', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于我们｜机场地图（airportmap.blog）编辑原则与核验机制"
+  description="了解机场地图（airportmap.blog）的建站定位、品牌数据核验机制、内容编辑规范以及商业展示顺序与客观评估的边界说明。"
+  canonicalPath="/about/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge">站点说明</span>
+        <h1>关于机场地图（airportmap.blog）</h1>
+        <div class="article-meta">
+          <span>最后更新：2026-12-12</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2>一、我们做什么</h2>
+        <p>
+          机场地图（<code>airportmap.blog</code>）是一家专注中文网络代理技术科普、机场线路解析、代理协议知识库与全平台客户端教程的独立内容平台。我们的核心目标是帮助普通用户与开发者用清晰、可核验的工程视角理解机场服务，而不是依赖夸大的营销榜单做决策。
+        </p>
+        <h2>二、资料真实性与核验原则</h2>
+        <ul>
+          <li><strong>统一数据源：</strong>所有品牌名称、套餐价格、流量周期、线路与协议均由统一数据库驱动，杜绝不同页面口径冲突。</li>
+          <li><strong>未核实即标待核验：</strong>尚未导入官方资料或未完成复核的字段统一标注为「待核验」，不编造延迟、带宽、节点数量或退款承诺。</li>
+          <li><strong>区分展示顺序与客观排名：</strong>品牌目录中的商业展示顺序仅反映项目授权配置，不代表客观速度或稳定性排名。</li>
+          <li><strong>尊重客户端维护现状：</strong>如实说明 Clash for Windows、SSR 等已停更项目的历史状态，不将过时软件包装为当前首选。</li>
+        </ul>
+        <h2>三、内容维护与反馈</h2>
+        <p>
+          如果您发现任何客户端版本更新、协议变更或品牌套餐信息过时，欢迎查阅<a href="/corrections/">内容纠错指南</a>或查看<a href="/changelog/">站点更新记录</a>。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

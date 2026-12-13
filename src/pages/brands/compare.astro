@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AirportComparisonTable from '@components/AirportComparisonTable.astro';
+import { getAllAirports } from '@utils/airports';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const airports = getAllAirports();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场品牌库', href: '/brands/' },
+  { name: '机场品牌对比', href: '/brands/compare/' },
+];
+---
+
+<BaseLayout
+  title="2026机场品牌对比指南｜套餐、线路与协议横向对照表｜机场地图"
+  description="使用机场地图统一品牌数据库进行横向对比：在同一视图核对不同机场的套餐价格、流量周期、线路类型、协议与核验状态。"
+  canonicalPath="/brands/compare/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header style="margin-bottom:24px;">
+      <span class="badge" style="margin-bottom:8px;">同源数据横向对比</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.3rem);">机场品牌对比指南与动态对照表</h1>
+      <p style="margin:0;color:var(--text-secondary);max-width:74ch;">
+        勾选想要对比的品牌，即可实时过滤对照表。所有字段直接读取自统一品牌数据库，避免手动维护造成的价格过期或参数出入。
+      </p>
+    </header>
+
+    <div class="filter-bar" aria-label="选择要对比的品牌">
+      <strong style="font-size:0.9rem;">勾选对比品牌：</strong>
+      <div class="filter-pills" id="compare-toggles">
+        {airports.map((b) => (
+          <button
+            type="button"
+            class="filter-pill active"
+            data-compare-slug={b.slug}
+            aria-pressed="true"
+          >
+            {b.name}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="compare-table-host">
+      <AirportComparisonTable airports={airports} />
+    </div>
+
+    <section class="article-surface" style="margin-top:28px;">
+      <div class="prose">
+        <h2>如何科学对比两个机场品牌？</h2>
+        <p>
+          很多用户在做机场对比时，容易只看首页宣传的「月付最低价」或「峰值带宽」。真正影响日常体验的，往往是以下几个更容易被忽略的维度：
+        </p>
+        <ol>
+          <li>
+            <strong>线路架构与本地宽带匹配度：</strong>
+            同样是中转机场，单线入口与多线 BGP 入口在移动、联通、电信三网间的晚高峰表现差别很大。建议先阅读<a href="/lines/">机场线路类型详解</a>与<a href="/tutorials/line-selection/">线路选择指南</a>。
+          </li>
+          <li>
+            <strong>流量计费与节点倍率：</strong>
+            月付 100GB 若常用节点均为 2x 或 3x 倍率，实际可用额度会缩水一半以上。务必同时查看<a href="/tutorials/traffic-billing/">流量与套餐计费解释</a>。
+          </li>
+          <li>
+            <strong>协议与客户端兼容性：</strong>
+            如果你同时使用 iPhone（Shadowrocket / Stash）、Windows（Clash Verge / V2RayN）和 Linux（sing-box），优先确认机场是否提供标准订阅格式并支持现代协议。详见<a href="/tutorials/client-compatibility/">客户端兼容性指南</a>。
+          </li>
+          <li>
+            <strong>资料核验透明度：</strong>
+            对连基本线路类型、计费周期都不写明、只用「全网最快」「永不跑路」宣传的站点保持警惕。
+          </li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll('[data-compare-slug]'));
+      const rows = Array.from(document.querySelectorAll('#compare-table-host tbody tr'));
+      const slugs = buttons.map((b) => b.dataset.compareSlug);
+
+      const sync = () => {
+        const active = new Set(
+          buttons.filter((b) => b.classList.contains('active')).map((b) => b.dataset.compareSlug)
+        );
+        rows.forEach((row, idx) => {
+          const slug = slugs[idx];
+          row.style.display = active.has(slug) ? '' : 'none';
+        });
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+          btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+          sync();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

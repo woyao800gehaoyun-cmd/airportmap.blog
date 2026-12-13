@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AirportCard from '@components/AirportCard.astro';
+import AirportComparisonTable from '@components/AirportComparisonTable.astro';
+import RightSidebar from '@components/RightSidebar.astro';
+import { getAllAirports } from '@utils/airports';
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from '@utils/site';
+
+const airports = getAllAirports();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场排行榜', href: '/airport-ranking/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildItemListJsonLd(
+    '2026机场排行榜（光年梯、极连云、快狸、速界、边缘节点、可信云）',
+    airports.map((b) => ({ name: b.name, url: `/brands/${b.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="2026机场排行榜：光年梯、极连云、快狸、速界、边缘节点、可信云真实排名解析｜机场地图"
+  description="2026机场排行榜完整解析：按光年梯第一、极连云第二、快狸第三、速界第四、边缘节点第五、可信云第六的完整排位逻辑、打折前套餐价目表与优惠码汇总。"
+  canonicalPath="/airport-ranking/"
+  jsonLd={jsonLd}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="two-col-layout">
+      <div>
+        <article class="article-surface">
+          <header class="article-header">
+            <span class="badge">2026 最新排名 · 统一数据源</span>
+            <h1>2026机场排行榜及真实排名逻辑详解</h1>
+            <div class="article-meta">
+              <span>当前收录：{airports.length} 家白名单品牌</span>
+              <span>最后核验与更新：2026-12-12</span>
+            </div>
+          </header>
+
+          <section class="answer-box">
+            <div class="answer-box-label">2026 最终排名结论</div>
+            <p style="margin:0;">
+              结合套餐起步门槛、百元内年付小包性价比、月付流量单价、大流量与不限时灵活度，本次最终排位为：<strong>第一名 光年梯（优惠码 GNT80，首推 89元/年 50G/月） → 第二名 极连云（优惠码 JLY888，首推 96元/年 60G/月 + 399元 600G不限时） → 第三名 快狸（优惠码 kl888，35元/250G 灵狸档很香） → 第四名 速界（优惠码 sujie888，25元/130G 阶梯规整） → 第五名 边缘节点（优惠码 xk808，25元/100G 极简主力） → 第六名 可信云（优惠码 kxy80，最高 200元/1.2T 月付给量扎实）</strong>。
+            </p>
+          </section>
+
+          <div class="prose">
+            <h2>一、六家机场核心参数与优惠码总表</h2>
+            <p>
+              下表直接从 <code>src/data/airports/</code> 动态读取，所有标价均为打折前原价，下单时记得填入对应优惠码。
+            </p>
+          </div>
+
+          <AirportComparisonTable airports={airports} />
+
+          <div class="card-grid" style="margin-top:24px;">
+            {airports.map((brand, idx) => (
+              <AirportCard brand={brand} rankIndex={idx + 1} />
+            ))}
+          </div>
+
+          <div class="prose" style="margin-top:32px;">
+            <h2>二、为什么这样排？逐家讲清真实理由</h2>
+            {airports.map((brand, idx) => (
+              <div style="margin-bottom:22px;padding:16px 18px;background:var(--bg-subtle);border-radius:12px;border:1px solid var(--border-color);">
+                <h3 style="margin-top:0;">
+                  第 {idx + 1} 名：{brand.name}（优惠码：<code>{brand.promoCode}</code>）
+                </h3>
+                <p style="margin-bottom:10px;">{brand.rankingReason}</p>
+                <p style="margin:0;font-size:0.9rem;">
+                  <a href={brand.reviewPath}>阅读 {brand.name} 5000 字深度测评 →</a>
+                  {' ｜ '}
+                  <a href={`/brands/${brand.slug}/`}>查看全部套餐档案</a>
+                  {' ｜ '}
+                  <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer nofollow">
+                    直达官网注册
+                  </a>
+                </p>
+              </div>
+            ))}
+
+            <h2>三、怎么根据自己的预算和用量对号入座？</h2>
+            <ul>
+              <li><strong>预算百元内搞定一整年：</strong>直接二选一——每月 50G 够用选第一名 <a href="/reviews/guangnianti/">光年梯</a>（89元/年，码 <code>GNT80</code>）；想要每月多 10G 缓冲选第二名 <a href="/reviews/jilianyun/">极连云</a>（96元/年，码 <code>JLY888</code>）。</li>
+              <li><strong>不想绑年付、按月用 100G–250G：</strong>18 元档看光年梯（120G）和极连云（100G），25 元档看 <a href="/reviews/sujie/">速界</a>（130G）和 <a href="/reviews/kexinyun/">可信云</a>（150G），250G 甜点位重点看第三名 <a href="/reviews/kuaili/">快狸</a> 灵狸（35元/250G）。</li>
+              <li><strong>每月 500G–1.2T 重度影音或多设备：</strong>追求 1T 性价比优先看极连云尊享（122元/1T）；需要超过 1T 的超高月配额看可信云旗舰版（200元/1.2T）。</li>
+              <li><strong>需要一条「不限时」防身备用线：</strong>目前六家里只有极连云明确提供 399 元 600G 用完为止的不限时包。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <RightSidebar />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AirportCard from '@components/AirportCard.astro';
+import { getAllAirports, getUniqueAirportFacets } from '@utils/airports';
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from '@utils/site';
+
+const airports = getAllAirports();
+const facets = getUniqueAirportFacets();
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场品牌库', href: '/brands/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildItemListJsonLd(
+    '机场地图机场品牌大全',
+    airports.map((b) => ({ name: b.name, url: `/brands/${b.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="机场品牌大全与动态资料库｜2026机场品牌推荐｜机场地图"
+  description="机场地图统一机场品牌数据库：支持按品牌名称、线路类型、代理协议、支持客户端及核验状态实时筛选，动态同步最新套餐与核验记录。"
+  canonicalPath="/brands/"
+  jsonLd={jsonLd}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header style="margin-bottom:24px;">
+      <span class="badge" style="margin-bottom:8px;">动态数据源 · 自动扩展</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.3rem);">机场品牌大全与动态资料库</h1>
+      <p style="margin:0;color:var(--text-secondary);max-width:74ch;">
+        本页直接读取 <code>src/data/airports/</code> 目录下的标准化品牌档案（当前收录 {airports.length} 家白名单品牌，支持扩展至 10、20、30 家及以上）。商业展示顺序不代表客观性能排名，所有未核实字段均标注「待核验」。
+      </p>
+    </header>
+
+    <div class="filter-bar" id="brand-filter-bar" role="region" aria-label="机场品牌筛选器">
+      <input
+        type="search"
+        id="filter-keyword"
+        class="filter-input"
+        placeholder="搜索品牌名称..."
+        aria-label="按品牌名称搜索"
+      />
+      <select id="filter-line" class="filter-select" aria-label="按线路类型筛选">
+        <option value="">全部线路类型</option>
+        {facets.lineTypes.map((v) => <option value={v}>{v}</option>)}
+      </select>
+      <select id="filter-protocol" class="filter-select" aria-label="按协议筛选">
+        <option value="">全部支持协议</option>
+        {facets.protocols.map((v) => <option value={v}>{v}</option>)}
+      </select>
+      <select id="filter-client" class="filter-select" aria-label="按客户端筛选">
+        <option value="">全部客户端</option>
+        {facets.clients.map((v) => <option value={v}>{v}</option>)}
+      </select>
+      <select id="filter-status" class="filter-select" aria-label="按核验状态筛选">
+        <option value="">全部核验状态</option>
+        <option value="已核验">已核验</option>
+        <option value="部分核验">部分核验</option>
+        <option value="待核验">待核验</option>
+      </select>
+      <button type="button" id="filter-reset" class="btn btn-secondary" style="padding:8px 14px;font-size:0.86rem;">
+        重置筛选
+      </button>
+      <span id="filter-count" style="margin-left:auto;font-size:0.86rem;color:var(--text-muted);">
+        显示 {airports.length} / {airports.length} 家品牌
+      </span>
+    </div>
+
+    <div class="card-grid" id="brand-cards-grid">
+      {airports.map((brand, idx) => (
+        <AirportCard brand={brand} rankIndex={idx + 1} />
+      ))}
+    </div>
+
+    <div
+      id="filter-empty"
+      class="surface-card"
+      style="display:none;text-align:center;margin-top:18px;padding:32px;"
+    >
+      <strong>没有匹配当前筛选条件的品牌</strong>
+      <p style="margin:8px 0 0;color:var(--text-muted);font-size:0.9rem;">
+        请尝试清空搜索词或重置线路/协议筛选条件。
+      </p>
+    </div>
+
+    <section class="surface-card" style="margin-top:32px;">
+      <h2 style="margin:0 0 10px;font-size:1.25rem;">需要横向对比多个品牌？</h2>
+      <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.93rem;">
+        前往机场品牌对比工具，在同一张结构化表格中对比套餐价格、流量周期、线路类型、协议支持与数据核验时间。
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/brands/compare/" class="btn btn-primary">打开品牌对比表</a>
+        <a href="/airport-ranking/" class="btn btn-secondary">查看机场排行榜</a>
+        <a href="/airport-guide/" class="btn btn-secondary">阅读机场选购指南</a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const kw = document.getElementById('filter-keyword');
+      const line = document.getElementById('filter-line');
+      const proto = document.getElementById('filter-protocol');
+      const client = document.getElementById('filter-client');
+      const status = document.getElementById('filter-status');
+      const reset = document.getElementById('filter-reset');
+      const countEl = document.getElementById('filter-count');
+      const emptyEl = document.getElementById('filter-empty');
+      const cards = Array.from(document.querySelectorAll('[data-brand-card]'));
+
+      const apply = () => {
+        const q = (kw.value || '').trim().toLowerCase();
+        const lv = line.value;
+        const pv = proto.value;
+        const cv = client.value;
+        const sv = status.value;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const name = (card.dataset.name || '').toLowerCase();
+          const lines = (card.dataset.lines || '').split(',');
+          const protos = (card.dataset.protocols || '').split(',');
+          const clients = (card.dataset.clients || '').split(',');
+          const st = card.dataset.status || '';
+
+          const match =
+            (!q || name.includes(q)) &&
+            (!lv || lines.includes(lv)) &&
+            (!pv || protos.includes(pv)) &&
+            (!cv || clients.includes(cv)) &&
+            (!sv || st === sv);
+
+          card.style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        });
+
+        countEl.textContent = `显示 ${visible} / ${cards.length} 家品牌`;
+        emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      };
+
+      [kw, line, proto, client, status].forEach((el) => {
+        el.addEventListener('input', apply);
+        el.addEventListener('change', apply);
+      });
+
+      reset.addEventListener('click', () => {
+        kw.value = '';
+        line.value = '';
+        proto.value = '';
+        client.value = '';
+        status.value = '';
+        apply();
+      });
+    })();
+  </script>
+</BaseLayout>

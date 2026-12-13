@@ -1,0 +1,234 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import RightSidebar from '@components/RightSidebar.astro';
+import { canShowPurchaseCta, getAllAirports, type AirportBrand } from '@utils/airports';
+import { buildArticleJsonLd, buildBreadcrumbJsonLd, canonicalUrl } from '@utils/site';
+
+export function getStaticPaths() {
+  const airports = getAllAirports();
+  return airports.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+export interface Props {
+  brand: AirportBrand;
+}
+
+const { brand } = Astro.props;
+const allAirports = getAllAirports();
+const otherAirports = allAirports.filter((b) => b.slug !== brand.slug);
+const showCta = canShowPurchaseCta(brand);
+
+const pagePath = `/brands/${brand.slug}/`;
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场品牌库', href: '/brands/' },
+  { name: brand.name, href: pagePath },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildArticleJsonLd({
+    title: `${brand.name}2026套餐价格、优惠码与排名核验档案`,
+    description: brand.shortSummary,
+    url: canonicalUrl(pagePath),
+    publishedAt: brand.updatedAt,
+    updatedAt: brand.updatedAt,
+  }),
+];
+---
+
+<BaseLayout
+  title={`${brand.name}怎么样？2026套餐价格、优惠码 ${brand.promoCode ?? ''} 与排名档案｜机场地图`}
+  description={`${brand.name}2026最新标准化档案：查看打折前全部套餐价格与流量配额、专属优惠码 ${brand.promoCode ?? ''}、官方注册入口及排名第 ${brand.displayOrder} 位的详细理由。`}
+  canonicalPath={pagePath}
+  ogType="article"
+  updatedAt={brand.updatedAt}
+  jsonLd={jsonLd}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="two-col-layout">
+      <article class="article-surface">
+        <header class="article-header">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span class="badge" style="background:#071c36;color:#7dd3fc;">
+              2026 推荐排名第 {brand.displayOrder} 位
+            </span>
+            <span class="badge">{brand.verificationStatus}</span>
+            {brand.promoCode && (
+              <span class="badge badge-ok">优惠码：{brand.promoCode}</span>
+            )}
+          </div>
+          <h1>{brand.name}：2026套餐价格、优惠码与品牌档案</h1>
+          <div class="article-meta">
+            <span>品牌标识：{brand.slug}</span>
+            <span>最后核验：{brand.lastVerifiedDate}</span>
+            <span>内容更新：{brand.updatedAt}</span>
+          </div>
+        </header>
+
+        <section class="answer-box">
+          <div class="answer-box-label">为什么把 {brand.name} 排在第 {brand.displayOrder} 位？</div>
+          <p style="margin:0;">{brand.rankingReason}</p>
+        </section>
+
+        {showCta && (
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 18px;background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:12px;margin-bottom:24px;"
+          >
+            <a
+              href={brand.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn btn-primary"
+            >
+              前往 {brand.name} 官方注册入口
+            </a>
+            {brand.promoCode && (
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-copy-promo={brand.promoCode}
+              >
+                复制优惠码：{brand.promoCode}
+              </button>
+            )}
+            {brand.reviewPath && (
+              <a href={brand.reviewPath} class="btn btn-secondary">
+                阅读 {brand.name} 5000字深度测评 →
+              </a>
+            )}
+          </div>
+        )}
+
+        <div class="prose">
+          <h2>一、全部套餐价格与流量计费（打折前原价）</h2>
+          <p>
+            以下价格均为打折前标价，结账时输入专属优惠码 <code>{brand.promoCode ?? '暂无'}</code> 即可在结算页查看折后实付金额。
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>价格（打折前）</th>
+                  <th>流量额度</th>
+                  <th>流量周期</th>
+                  <th>计费方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr style={p.recommended ? 'background:#f0f9ff;' : undefined}>
+                    <td>
+                      <strong>{p.planName}</strong>
+                    </td>
+                    <td><strong>{p.price}</strong></td>
+                    <td>{p.trafficQuota}</td>
+                    <td>{p.trafficCycle}</td>
+                    <td>{p.billingMethod}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>二、基础技术与核验字段</h2>
+          <div class="table-scroll">
+            <table>
+              <tbody>
+                <tr>
+                  <th>品牌名称</th>
+                  <td>{brand.name}</td>
+                  <th>推荐排名</th>
+                  <td>第 {brand.displayOrder} 位</td>
+                </tr>
+                <tr>
+                  <th>专属优惠码</th>
+                  <td><code>{brand.promoCode ?? '暂无'}</code></td>
+                  <th>主打推荐</th>
+                  <td>{brand.featuredPlanNote ?? '按需选择'}</td>
+                </tr>
+                <tr>
+                  <th>线路类型</th>
+                  <td>{brand.lineTypes.join('、')}</td>
+                  <th>支持协议</th>
+                  <td>{brand.protocols.join('、')}</td>
+                </tr>
+                <tr>
+                  <th>支持客户端</th>
+                  <td>{brand.supportedClients.join('、')}</td>
+                  <th>IP 类型</th>
+                  <td>{brand.ipTypes.join('、')}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>三、服务特点与适合人群</h2>
+          <h3>核心特点</h3>
+          <ul>
+            {brand.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <h3>适合人群</h3>
+          <ul>
+            {brand.suitableFor.map((s) => <li>{s}</li>)}
+          </ul>
+
+          <h2>四、优势与局限性</h2>
+          <h3>值得入手的地方</h3>
+          <ul>
+            {brand.pros.map((p) => <li>{p}</li>)}
+          </ul>
+          <h3>购买前需要注意</h3>
+          <ul>
+            {brand.cons.map((c) => <li>{c}</li>)}
+          </ul>
+
+          <h2>五、资料来源与核验说明</h2>
+          <ul>
+            {brand.officialSources.map((src) => <li>{src}</li>)}
+          </ul>
+          {brand.notes && <blockquote>{brand.notes}</blockquote>}
+        </div>
+
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border-color);">
+          <h2 style="margin:0 0 14px;font-size:1.2rem;">横向查看其余 {otherAirports.length} 家白名单品牌</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            {otherAirports.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="btn btn-secondary" style="padding:8px 14px;font-size:0.88rem;">
+                #{b.displayOrder} {b.name}
+              </a>
+            ))}
+            <a href="/brands/compare/" class="btn btn-primary" style="padding:8px 14px;font-size:0.88rem;">
+              全部 {allAirports.length} 家品牌横向对比
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <RightSidebar />
+    </div>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy-promo]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy-promo') || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = '已复制：' + code;
+          setTimeout(() => (btn.textContent = old), 1800);
+        } catch {
+          btn.textContent = '优惠码：' + code;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '更新记录', href: '/changelog/' },
+];
+---
+
+<BaseLayout
+  title="网站更新记录｜机场地图（airportmap.blog）"
+  description="记录机场地图（airportmap.blog）的品牌数据库核验动态、新上线技术专题、客户端教程修订与 SEO 架构升级。"
+  canonicalPath="/changelog/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge">站点日志</span>
+        <h1>站点更新记录</h1>
+        <div class="article-meta"><span>最新记录：2026-12-12</span></div>
+      </header>
+      <div class="prose">
+        <h2>2026-12-12 — 六家白名单品牌排位与全站深度内容升级</h2>
+        <ul>
+          <li>按项目授权资料更新统一动态机场品牌数据库（<code>src/data/airports/</code>），正式上线六家核心推荐品牌及专属优惠码与官方注册入口：<strong>光年梯（GNT80）→ 极连云（JLY888）→ 快狸（kl888）→ 速界（sujie888）→ 边缘节点（xk808）→ 可信云（kxy80）</strong>。</li>
+          <li>新增 6 篇约 5,000 字去 AI 化深度品牌测评文章，逐家讲清排位依据、打折前全套价目与适用人群。</li>
+          <li>全站 47 篇核心推荐、线路、IP 类型、代理协议、全平台客户端教程及故障排查文章全面扩写至约 10,000 字深度版本。</li>
+          <li>完成深海蓝动态航线首页、Pagefind 中文全文检索、Sitemap、RSS Feed、JSON-LD 与全视口响应式验收。</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

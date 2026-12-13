@@ -1,0 +1,132 @@
+---
+import { PRIMARY_NAV } from '@data/navigation/siteNav';
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="site-brand" aria-label="机场地图首页">
+      <img src="/icons/logo.svg" alt="机场地图品牌标识" width="36" height="36" />
+      <div>
+        <span>机场地图</span>
+        <span class="site-brand-sub">airportmap.blog</span>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="主导航">
+      {PRIMARY_NAV.map((item) => (
+        <div class="nav-item">
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: isActive(item.href) }]}
+          >
+            {item.label}
+            {item.children && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            )}
+          </a>
+          {item.children && (
+            <div class="nav-dropdown" role="menu">
+              {item.children.map((sub) => (
+                <a href={sub.href} class="dropdown-link" role="menuitem">
+                  <strong>{sub.label}</strong>
+                  {sub.description && <span>{sub.description}</span>}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a href="/search/" class="header-search-btn" aria-label="全站搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <span>站内搜索</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel" role="dialog" aria-label="移动端导航菜单">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:1.02rem;color:#38bdf8;">机场地图导航</strong>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        aria-label="关闭导航菜单"
+        style="background:none;border:1px solid rgba(148,163,184,.35);color:#f8fafc;border-radius:8px;padding:5px 10px;cursor:pointer;"
+      >
+        关闭
+      </button>
+    </div>
+    {PRIMARY_NAV.map((item) => (
+      <div class="mobile-nav-group">
+        <a href={item.href} class="mobile-nav-link">{item.label}</a>
+        {item.children && (
+          <div class="mobile-sub-links">
+            {item.children.map((sub) => (
+              <a href={sub.href}>{sub.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+    <div style="margin-top:16px;">
+      <a href="/search/" class="btn btn-primary" style="width:100%;">进入全站搜索</a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!toggle || !drawer) return;
+
+    const setOpen = (open) => {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
+    });
+  })();
+</script>

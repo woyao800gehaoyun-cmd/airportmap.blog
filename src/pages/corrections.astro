@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '内容纠错', href: '/corrections/' },
+];
+---
+
+<BaseLayout
+  title="内容纠错与资料核验反馈｜机场地图（airportmap.blog）"
+  description="发现机场品牌套餐变动、客户端版本更新或技术描述误差？查看机场地图的内容纠错流程与核验标准。"
+  canonicalPath="/corrections/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge">质量保障</span>
+        <h1>内容纠错与资料核验</h1>
+        <div class="article-meta"><span>最后更新：2026-12-12</span></div>
+      </header>
+      <div class="prose">
+        <h2>一、接受纠错的内容范围</h2>
+        <ul>
+          <li>机场品牌数据库中的套餐价格、流量周期、支持协议或官网地址发生变更。</li>
+          <li>Windows、macOS、Android、iOS、Linux 客户端的官方仓库迁移、新协议支持变化或菜单路径更新。</li>
+          <li>线路架构（中转、BGP、IPLC、IEPL）或 IP 归属（原生、住宅、家宽、机房）技术概念描述存在歧义。</li>
+          <li>站内死链、排版错位或移动端显示异常。</li>
+        </ul>
+        <h2>二、核验与修正流程</h2>
+        <p>
+          编辑组收到纠错信息后，将优先核对官方发布页、软件 GitHub Release 说明或项目授权资料，核实无误后同步更新 <code>src/data/airports/</code> 或对应 Markdown 文档，并在<a href="/changelog/">更新记录</a>中标明修订日期与变更摘要。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

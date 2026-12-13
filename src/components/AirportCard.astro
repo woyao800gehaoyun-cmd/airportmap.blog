@@ -1,0 +1,109 @@
+---
+import { canShowPurchaseCta, type AirportBrand } from '@utils/airports';
+
+export interface Props {
+  brand: AirportBrand;
+  rankIndex?: number;
+  compact?: boolean;
+}
+
+const { brand, rankIndex, compact = false } = Astro.props;
+const showCta = canShowPurchaseCta(brand);
+const featuredPlan = brand.plans.find((p) => p.recommended) ?? brand.plans[0];
+const statusBadgeClass =
+  brand.verificationStatus === '已核验'
+    ? 'badge badge-ok'
+    : brand.verificationStatus === '部分核验'
+      ? 'badge'
+      : 'badge badge-warn';
+---
+
+<article
+  class="surface-card airport-card"
+  style="display:flex;flex-direction:column;"
+  data-brand-card
+  data-name={brand.name}
+  data-lines={brand.lineTypes.join(',')}
+  data-protocols={brand.protocols.join(',')}
+  data-clients={brand.supportedClients.join(',')}
+  data-status={brand.verificationStatus}
+>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+    <div>
+      {typeof rankIndex === 'number' && (
+        <span class="badge" style="margin-bottom:6px;background:#071c36;color:#7dd3fc;">
+          推荐排名 #{rankIndex}
+        </span>
+      )}
+      <h3 style="margin:0;font-size:1.22rem;line-height:1.3;">
+        <a href={`/brands/${brand.slug}/`} style="color:var(--text-primary);">
+          {brand.name}
+        </a>
+      </h3>
+    </div>
+    <span class={statusBadgeClass}>{brand.verificationStatus}</span>
+  </div>
+
+  {brand.featuredPlanNote && (
+    <div style="margin:0 0 10px;padding:7px 10px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;font-size:0.82rem;color:#0369a1;font-weight:600;">
+      {brand.featuredPlanNote}
+    </div>
+  )}
+
+  <p style="margin:0 0 14px;font-size:0.89rem;color:var(--text-secondary);line-height:1.65;">
+    {brand.shortSummary}
+  </p>
+
+  {!compact && (
+    <dl style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0 0 14px;padding:12px;background:var(--bg-subtle);border-radius:10px;font-size:0.84rem;">
+      <div>
+        <dt style="color:var(--text-muted);font-size:0.76rem;">主打套餐</dt>
+        <dd style="margin:2px 0 0;font-weight:700;color:var(--text-primary);">
+          {featuredPlan ? featuredPlan.price : '待核验'}
+        </dd>
+      </div>
+      <div>
+        <dt style="color:var(--text-muted);font-size:0.76rem;">流量配额</dt>
+        <dd style="margin:2px 0 0;font-weight:700;color:var(--text-primary);">
+          {featuredPlan ? featuredPlan.trafficQuota : '待核验'}
+        </dd>
+      </div>
+      <div>
+        <dt style="color:var(--text-muted);font-size:0.76rem;">专属优惠码</dt>
+        <dd style="margin:2px 0 0;font-weight:700;color:#0284c7;font-family:var(--font-mono);">
+          {brand.promoCode ?? '暂无'}
+        </dd>
+      </div>
+      <div>
+        <dt style="color:var(--text-muted);font-size:0.76rem;">套餐档位数</dt>
+        <dd style="margin:2px 0 0;font-weight:600;color:var(--text-primary);">
+          共 {brand.plans.length} 档可选
+        </dd>
+      </div>
+    </dl>
+  )}
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:auto;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href={`/brands/${brand.slug}/`} class="btn btn-secondary" style="padding:8px 12px;font-size:0.84rem;">
+        品牌档案
+      </a>
+      {brand.reviewPath && (
+        <a href={brand.reviewPath} class="btn btn-secondary" style="padding:8px 12px;font-size:0.84rem;">
+          深度测评
+        </a>
+      )}
+    </div>
+    {showCta && (
+      <a
+        href={brand.registerUrl}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="btn btn-primary"
+        style="padding:8px 14px;font-size:0.84rem;"
+      >
+        前往官网注册
+      </a>
+    )}
+  </div>
+</article>

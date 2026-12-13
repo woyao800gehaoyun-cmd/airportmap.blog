@@ -1,0 +1,52 @@
+---
+import { FOOTER_COLUMNS, FOOTER_BOTTOM_LINKS } from '@data/navigation/siteNav';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <img src="/icons/logo.svg" alt="机场地图页脚标识" width="32" height="32" />
+          <div>
+            <strong style="color:#fff;font-size:1.08rem;">{FOOTER_COLUMNS.brand.title}</strong>
+            <div style="font-size:0.78rem;color:#94a3b8;">{FOOTER_COLUMNS.brand.subtitle}</div>
+          </div>
+        </div>
+        <p style="margin:0 0 14px;font-size:0.9rem;line-height:1.7;color:#94a3b8;">
+          {FOOTER_COLUMNS.brand.description}
+        </p>
+        <p style="margin:0;font-size:0.82rem;color:#64748b;">
+          说明：商业展示顺序不等于客观性能排名；本站不虚构测速与节点数据，未核实信息统一标注为「待核验」。
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>核心导航</h3>
+        <ul class="footer-links">
+          {FOOTER_COLUMNS.coreNav.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>知识与服务</h3>
+        <ul class="footer-links">
+          {FOOTER_COLUMNS.knowledgeNav.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 机场地图 (airportmap.blog) · 保留所有权利</div>
+      <div class="footer-legal">
+        {FOOTER_BOTTOM_LINKS.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '免责声明', href: '/disclaimer/' },
+];
+---
+
+<BaseLayout
+  title="免责声明｜机场地图（airportmap.blog）"
+  description="机场地图（airportmap.blog）关于第三方服务稳定性、价格变动、商业展示顺序及资料时效性的免责声明。"
+  canonicalPath="/disclaimer/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge badge-warn">重要声明</span>
+        <h1>免责声明</h1>
+        <div class="article-meta"><span>最后更新：2026-12-12</span></div>
+      </header>
+      <div class="prose">
+        <h2>一、非服务运营商声明</h2>
+        <p>
+          机场地图（<code>airportmap.blog</code>）仅为独立技术资讯与资料整理博客，不运营任何代理节点，不销售任何流量套餐，也不参与任何第三方服务商的资金结算或售后纠纷处理。
+        </p>
+        <h2>二、展示顺序与信息时效性</h2>
+        <p>
+          本站品牌数据库中的展示顺序不代表客观性能排名或长期稳定性担保。第三方服务商可能随时调整套餐价格、节点倍率、支持协议或服务条款，请以官方最新公告为准，并建议始终采取月付小额方式谨慎试错。
+        </p>
+        <h2>三、风险提示</h2>
+        <p>
+          任何开源或闭源代理客户端请务必从其官方 GitHub 仓库或正规应用商店（如 Apple App Store）获取，切勿下载来路不明的修改版安装包，以免造成账号或隐私泄露。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

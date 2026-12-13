@@ -1,0 +1,446 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AirportCard from '@components/AirportCard.astro';
+import AirportComparisonTable from '@components/AirportComparisonTable.astro';
+import { getAllAirports, getRecommendedAirports } from '@utils/airports';
+import { getAllArticles, getLatestArticles } from '@utils/articles';
+import {
+  LINE_TOPICS,
+  IP_TOPICS,
+  PROTOCOL_TOPICS,
+  CLIENT_PLATFORM_TOPICS,
+} from '@data/categories/topics';
+import { SITE, buildFaqJsonLd, buildItemListJsonLd } from '@utils/site';
+import '@styles/hero.css';
+
+const allAirports = getAllAirports();
+const recommendedAirports = getRecommendedAirports();
+const allArticles = await getAllArticles();
+const reviewArticles = allArticles.filter((a) => a.data.category === 'reviews');
+const latestArticles = await getLatestArticles(8);
+
+const homeFaqs = [
+  {
+    question: '2026年选择机场时，最应该优先看哪些指标？',
+    answer:
+      '优先核查四项核心维度：第一是线路类型（中转、多线 BGP 或专线架构）是否匹配你所在的宽带运营商；第二是协议支持（是否支持 SS-2022、Trojan、VLESS 或 sing-box 等现代协议）；第三是计费方式（优先月付小额试错，留意倍率与重置规则）；第四是客户端兼容性与运维透明度。',
+  },
+  {
+    question: '机场地图上的品牌展示顺序等于客观速度排名吗？',
+    answer:
+      '不等于。本站明确区分商业展示顺序与客观技术评估：数据库中的展示顺序遵循项目授权配置，而客观选择应结合你所在地区运营商、晚高峰负载、协议兼容性及套餐周期综合判断。所有尚未导入官方资料的品牌字段均如实标注「待核验」，绝不虚构测速结果。',
+  },
+  {
+    question: '新手第一次购买机场，应该选月付还是年付？',
+    answer:
+      '建议始终从月付或小流量按量套餐开始体验。不同地区电信、联通、移动宽带到同一机场入口的延迟与丢包差异很大，先连续观察一周以上的晚高峰（20:00–23:30）表现，再决定是否续费或升级套餐。',
+  },
+  {
+    question: '原生 IP、住宅 IP 和机房 IP 在实际使用中有什么区别？',
+    answer:
+      '机房 IP 属于数据中心托管网段，带宽充足且成本低，是大多数机场节点的默认出口；原生 IP 指 IP 注册国家与当前物理广播所在地一致；住宅 IP 则是 ASN 归属为民用宽带运营商（ISP）的网段。三者概念不同，切勿把普通机房原生 IP 与住宅 IP 混为一谈。',
+  },
+  {
+    question: 'Clash for Windows 还能作为 2026 年的首选客户端吗？',
+    answer:
+      '不建议作为新用户首选。Clash for Windows 原仓库已停止维护，对 VLESS REALITY、Hysteria2 等新协议的支持停留在历史版本。Windows 与 macOS 用户建议优先选择持续维护的 Clash Verge（基于 Clash Meta / mihomo 内核）、V2RayN 或 sing-box 生态客户端。',
+  },
+];
+
+const jsonLd = [
+  buildItemListJsonLd(
+    '机场地图动态品牌数据库',
+    recommendedAirports.map((b) => ({ name: b.name, url: `/brands/${b.slug}/` }))
+  ),
+  buildFaqJsonLd(homeFaqs)!,
+];
+---
+
+<BaseLayout
+  title={SITE.homeTitle}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- 1. 2026机场推荐首屏 -->
+  <section class="hero-ocean">
+    <div class="hero-flow-light" aria-hidden="true"></div>
+    <svg
+      class="hero-routes-svg"
+      viewBox="0 0 1440 520"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="routeGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <path
+        class="route-path"
+        d="M-40 420 C 260 190, 620 120, 1480 140"
+        stroke="url(#routeGrad1)"
+        stroke-width="2.2"
+        fill="none"
+      />
+      <path
+        class="route-path-slow"
+        d="M80 490 C 420 330, 820 260, 1380 390"
+        stroke="#60a5fa"
+        stroke-opacity="0.38"
+        stroke-width="1.6"
+        fill="none"
+      />
+      <path
+        class="route-path"
+        d="M220 60 C 560 190, 920 230, 1340 80"
+        stroke="#22d3ee"
+        stroke-opacity="0.28"
+        stroke-width="1.4"
+        fill="none"
+      />
+      <circle class="node-pulse" cx="270" cy="252" r="5" fill="#38bdf8" />
+      <circle class="node-pulse" cx="690" cy="156" r="6" fill="#f8fafc" />
+      <circle class="node-pulse" cx="1090" cy="144" r="5" fill="#22d3ee" />
+      <circle class="node-pulse" cx="940" cy="316" r="4.5" fill="#60a5fa" />
+      <circle class="node-pulse" cx="460" cy="365" r="4" fill="#38bdf8" />
+    </svg>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span>airportmap.blog · 中文网络代理技术指南</span>
+        </div>
+        <h1 class="hero-title">{SITE.homeH1}</h1>
+        <p class="hero-subtitle">{SITE.homeSubtitle}</p>
+        <p class="hero-lead">
+          以真实可核验资料替代营销话术。一站式覆盖 2026机场推荐、2026梯子推荐、动态机场品牌库、中转/BGP/IPLC/IEPL 线路解析、原生与住宅 IP 科普，以及 Windows、macOS、Android、iOS、Linux 全平台客户端教程。
+        </p>
+        <div class="hero-cta-group">
+          <a href="/airport-recommend/" class="btn btn-primary">
+            阅读 2026机场推荐完整指南
+          </a>
+          <a href="/ladder-recommend/" class="btn btn-ghost-light">
+            查看 2026梯子推荐
+          </a>
+          <a href="/brands/" class="btn btn-ghost-light">
+            进入动态品牌数据库
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual-panel">
+        <div class="hero-panel-header">
+          <div>
+            <strong style="font-size:0.98rem;color:#ffffff;">机场地图实时内容索引</strong>
+            <div style="font-size:0.78rem;color:#94a3b8;">统一数据源驱动 · 持续扩展</div>
+          </div>
+          <span class="badge" style="background:rgba(56,189,248,.2);color:#7dd3fc;">
+            2026 维护中
+          </span>
+        </div>
+
+        <div class="hero-stat-grid">
+          <div class="hero-stat-item">
+            <strong>{allAirports.length} 家</strong>
+            <span>白名单动态品牌档案</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>{allArticles.length} 篇</strong>
+            <span>深度专题与客户端教程</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>5 大平台</strong>
+            <span>Win / Mac / Android / iOS / Linux</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>0 虚构</strong>
+            <span>未核实字段一律标待核验</span>
+          </div>
+        </div>
+
+        <div class="hero-quick-tags">
+          <a href="/airport-ranking/">机场排行榜</a>
+          <a href="/lines/transit/">中转机场</a>
+          <a href="/lines/bgp/">BGP线路</a>
+          <a href="/ip-types/native/">原生IP</a>
+          <a href="/protocols/v2ray/">V2Ray协议</a>
+          <a href="/clients/clash-verge/">Clash Verge</a>
+          <a href="/clients/shadowrocket/">Shadowrocket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container page-shell">
+    <!-- 2. 动态机场品牌展示 -->
+    <section class="section-block" aria-labelledby="home-brands-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-brands-title">机场品牌动态推荐展示</h2>
+          <p>
+            数据直接读取自 <code>src/data/airports/</code> 统一品牌库（当前白名单收录 {recommendedAirports.length} 家，支持随时扩展至 10–30+ 家）。商业展示顺序不等于客观性能排名。
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/brands/" class="btn btn-secondary">全部品牌库</a>
+          <a href="/brands/compare/" class="btn btn-primary">横向对比表</a>
+        </div>
+      </div>
+
+      <div class="notice-box" style="margin-bottom:18px;background:#f0f9ff;border-color:#bae6fd;color:#0c4a6e;">
+        <strong>2026 推荐排位与优惠码说明：</strong>
+        当前 {recommendedAirports.length} 家白名单品牌按套餐门槛、年付小包性价比、月付流量单价与形态完整度动态排位：
+        <strong>
+          {recommendedAirports
+            .map((b) => `${b.name}${b.promoCode ? `（${b.promoCode}）` : ''}`)
+            .join(' → ')}
+        </strong>。下方卡片与榜单均标注打折前原价，未核验的底层线路细节如实标明，不编造虚假测速。
+      </div>
+
+      <div class="card-grid">
+        {recommendedAirports.map((brand, idx) => (
+          <AirportCard brand={brand} rankIndex={idx + 1} />
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. 机场排行榜概览 -->
+    <section class="section-block" aria-labelledby="home-ranking-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-ranking-title">2026机场排行榜与核心参数一览</h2>
+          <p>所有价格、流量周期、线路与协议均由单一数据源同步生成，杜绝跨页面手工维护导致的口径冲突。</p>
+        </div>
+        <a href="/airport-ranking/" class="btn btn-secondary">查看完整排行榜与评分标准 →</a>
+      </div>
+      <AirportComparisonTable airports={allAirports} />
+    </section>
+
+    <!-- 4. 机场线路分类 + 5. IP 类型专题 -->
+    <section class="section-block" aria-labelledby="home-lines-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-lines-title">机场线路类型分类</h2>
+          <p>理解中转、BGP、直连、IPLC 与 IEPL 的真实传输路径，是判断晚高峰稳定性的第一步。</p>
+        </div>
+        <a href="/lines/" class="btn btn-secondary">线路类型总览 →</a>
+      </div>
+      <div class="card-grid">
+        {LINE_TOPICS.map((topic) => (
+          <a href={topic.href} class="surface-card" style="display:block;">
+            <span class="badge" style="margin-bottom:10px;">{topic.badge}</span>
+            <h3 style="margin:0 0 8px;font-size:1.08rem;color:var(--text-primary);">{topic.title}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">{topic.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="home-ip-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-ip-title">机场 IP 类型与品牌数据库入口</h2>
+          <p>区分原生 IP、住宅 IP、家宽 IP 与机房 IP 的归属与风控逻辑，避免被模糊宣传误导。</p>
+        </div>
+        <a href="/ip-types/" class="btn btn-secondary">IP 类型完整专题 →</a>
+      </div>
+      <div class="card-grid">
+        {IP_TOPICS.map((topic) => (
+          <a href={topic.href} class="surface-card" style="display:block;">
+            <span class="badge badge-neutral" style="margin-bottom:10px;">{topic.badge}</span>
+            <h3 style="margin:0 0 8px;font-size:1.06rem;color:var(--text-primary);">{topic.title}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">{topic.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6-10. 五大平台客户端专区 -->
+    <section class="section-block" aria-labelledby="home-clients-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-clients-title">全平台机场客户端专区（Windows / Mac / Android / iOS / Linux）</h2>
+          <p>按操作系统精准匹配仍在积极维护的主流代理客户端与订阅导入方法。</p>
+        </div>
+        <a href="/clients/" class="btn btn-secondary">进入客户端中心 →</a>
+      </div>
+
+      <div class="card-grid">
+        {CLIENT_PLATFORM_TOPICS.map((platform) => (
+          <div class="surface-card">
+            <span class="badge" style="margin-bottom:10px;">{platform.badge}</span>
+            <h3 style="margin:0 0 8px;font-size:1.12rem;">
+              <a href={platform.href} style="color:var(--text-primary);">{platform.title}</a>
+            </h3>
+            <p style="margin:0 0 14px;font-size:0.88rem;color:var(--text-secondary);">
+              {platform.summary}
+            </p>
+            <a href={platform.href} style="font-size:0.88rem;font-weight:600;">
+              查看 {platform.shortTitle} 客户端指南 →
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div class="surface-card" style="margin-top:18px;background:var(--bg-subtle);">
+        <strong style="display:block;margin-bottom:10px;font-size:0.96rem;">热门单品客户端直达教程：</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/clients/clash-verge/" class="filter-pill">Clash Verge 教程</a>
+          <a href="/clients/clash-meta/" class="filter-pill">Clash Meta (mihomo) 教程</a>
+          <a href="/clients/clash-for-windows/" class="filter-pill">Clash for Windows 历史与兼容</a>
+          <a href="/clients/v2rayn/" class="filter-pill">V2RayN 教程</a>
+          <a href="/clients/v2rayng/" class="filter-pill">v2rayNG 教程</a>
+          <a href="/clients/shadowrocket/" class="filter-pill">Shadowrocket 小火箭教程</a>
+          <a href="/clients/quantumult-x/" class="filter-pill">Quantumult X 教程</a>
+          <a href="/clients/stash/" class="filter-pill">Stash 教程</a>
+          <a href="/clients/sing-box/" class="filter-pill">sing-box 教程</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 代理协议知识专区 -->
+    <section class="section-block" aria-labelledby="home-protocols-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-protocols-title">代理协议知识专区</h2>
+          <p>用通俗工程视角讲清 Shadowsocks、SSR、V2Ray/VMess、Trojan、VLESS 与 sing-box 的协议差异。</p>
+        </div>
+        <a href="/protocols/" class="btn btn-secondary">协议对比总表 →</a>
+      </div>
+      <div class="card-grid-3">
+        {PROTOCOL_TOPICS.map((proto) => (
+          <a href={proto.href} class="surface-card" style="display:block;">
+            <span class="badge" style="margin-bottom:8px;">{proto.badge}</span>
+            <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--text-primary);">{proto.title}</h3>
+            <p style="margin:0;font-size:0.87rem;color:var(--text-secondary);">{proto.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 12. 最新机场评测 -->
+    {reviewArticles.length > 0 && (
+      <section class="section-block" aria-labelledby="home-reviews-title">
+        <div class="section-head">
+          <div>
+            <h2 id="home-reviews-title">最新机场深度评测</h2>
+            <p>基于已核验套餐档位、计费周期、优惠码与适用人群逐家拆解，不编造虚假测速与节点数。</p>
+          </div>
+          <a href="/airport-ranking/" class="btn btn-secondary">查看完整排行榜 →</a>
+        </div>
+        <div class="card-grid-3">
+          {reviewArticles.map((art) => (
+            <a href={art.data.permalink} class="surface-card" style="display:block;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="badge">深度评测</span>
+                <span style="font-size:0.78rem;color:var(--text-muted);">{art.data.updatedAt}</span>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--text-primary);line-height:1.4;">
+                {art.data.title}
+              </h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">
+                {art.data.description}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 13-14. 核心支柱、对比、新手与故障排查 -->
+    <section class="section-block" aria-labelledby="home-pillars-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-pillars-title">核心专题、品牌对比与新手实操指南</h2>
+          <p>从选购决策、订阅导入、节点挑选到连接失效排查，覆盖完整使用生命周期。</p>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="surface-card">
+          <span class="badge" style="margin-bottom:10px;">核心支柱与对比</span>
+          <h3 style="margin:0 0 10px;font-size:1.1rem;">选购与横向对比</h3>
+          <ul class="sidebar-list">
+            <li><a href="/airport-recommend/">2026机场推荐完整指南（核心支柱）</a></li>
+            <li><a href="/ladder-recommend/">2026梯子推荐完整指南（场景选型）</a></li>
+            <li><a href="/airport-guide/">新手机场购买与选择完整指南</a></li>
+            <li><a href="/brands/compare/">机场品牌横向对比指南</a></li>
+            <li><a href="/tutorials/clash-airport-guide/">Clash 机场推荐与使用指南</a></li>
+          </ul>
+        </div>
+
+        <div class="surface-card">
+          <span class="badge badge-ok" style="margin-bottom:10px;">新手使用指南</span>
+          <h3 style="margin:0 0 10px;font-size:1.1rem;">从零上手配置</h3>
+          <ul class="sidebar-list">
+            <li><a href="/tutorials/subscription-import/">机场订阅导入通用教程</a></li>
+            <li><a href="/tutorials/node-selection/">机场节点选择与倍率策略教程</a></li>
+            <li><a href="/tutorials/traffic-billing/">机场流量与套餐计费规则详解</a></li>
+            <li><a href="/tutorials/line-selection/">按宽带运营商选择机场线路指南</a></li>
+            <li><a href="/tutorials/client-compatibility/">机场客户端与订阅格式兼容性指南</a></li>
+          </ul>
+        </div>
+
+        <div class="surface-card">
+          <span class="badge badge-warn" style="margin-bottom:10px;">故障排查中心</span>
+          <h3 style="margin:0 0 10px;font-size:1.1rem;">定位连接与订阅异常</h3>
+          <ul class="sidebar-list">
+            <li><a href="/troubleshooting/connection-failed/">机场连接失败与超时排查指南</a></li>
+            <li><a href="/troubleshooting/subscription-failed/">机场订阅失效与拉取报错排查</a></li>
+            <li><a href="/faq/">机场常见问题大全（FAQ）</a></li>
+            <li><a href="/search/">使用站内搜索查找报错关键词</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. 常见问题 -->
+    <section class="section-block" aria-labelledby="home-faq-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-faq-title">2026机场推荐常见问题</h2>
+          <p>针对搜索频率最高的新手疑问给出直接、克制且可核验的解答。</p>
+        </div>
+        <a href="/faq/" class="btn btn-secondary">查看更多 FAQ →</a>
+      </div>
+      <div class="faq-list">
+        {homeFaqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 16. 最新更新文章 -->
+    <section class="section-block" aria-labelledby="home-latest-title">
+      <div class="section-head">
+        <div>
+          <h2 id="home-latest-title">最新更新文章与技术文档</h2>
+          <p>按最后核对与更新时间排序，保持客户端状态与协议资料与时俱进。</p>
+        </div>
+        <a href="/search/" class="btn btn-secondary">站内全文检索 →</a>
+      </div>
+      <div class="card-grid-2">
+        {latestArticles.map((art) => (
+          <a href={art.data.permalink} class="surface-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge">{art.data.categoryLabel}</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">更新于 {art.data.updatedAt}</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:1.06rem;color:var(--text-primary);line-height:1.4;">
+              {art.data.title}
+            </h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);line-height:1.6;">
+              {art.data.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

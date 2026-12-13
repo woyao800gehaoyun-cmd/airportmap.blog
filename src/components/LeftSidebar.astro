@@ -1,0 +1,78 @@
+---
+export interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  headings?: HeadingItem[];
+  currentPath?: string;
+}
+
+const { headings = [], currentPath = '' } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const topicNav = [
+  { label: '2026机场推荐', href: '/airport-recommend/' },
+  { label: '2026梯子推荐', href: '/ladder-recommend/' },
+  { label: '机场排行榜', href: '/airport-ranking/' },
+  { label: '机场品牌库', href: '/brands/' },
+  { label: '机场线路详解', href: '/lines/' },
+  { label: 'IP 类型专题', href: '/ip-types/' },
+  { label: '代理协议知识库', href: '/protocols/' },
+  { label: '全平台客户端中心', href: '/clients/' },
+  { label: '新手使用教程', href: '/tutorials/' },
+  { label: '故障排查指南', href: '/troubleshooting/' },
+];
+
+const hotKnowledge = [
+  { label: '中转机场与直连区别', href: '/lines/transit/' },
+  { label: '原生IP与住宅IP区别', href: '/ip-types/native/' },
+  { label: 'Clash Verge 使用教程', href: '/clients/clash-verge/' },
+  { label: 'Shadowrocket 使用教程', href: '/clients/shadowrocket/' },
+  { label: '订阅失效怎么排查', href: '/troubleshooting/subscription-failed/' },
+];
+---
+
+<aside class="sticky-sidebar left-sidebar" aria-label="专题与目录导航">
+  {tocHeadings.length > 0 && (
+    <div class="sidebar-card">
+      <h2 class="sidebar-title">本文目录</h2>
+      <ul class="sidebar-list">
+        {tocHeadings.map((h) => (
+          <li style={h.depth === 3 ? 'padding-left:12px;' : undefined}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="sidebar-card">
+    <h2 class="sidebar-title">专题分类导航</h2>
+    <ul class="sidebar-list">
+      {topicNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[{ active: currentPath === item.href }]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="sidebar-card">
+    <h2 class="sidebar-title">热门技术知识</h2>
+    <ul class="sidebar-list">
+      {hotKnowledge.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

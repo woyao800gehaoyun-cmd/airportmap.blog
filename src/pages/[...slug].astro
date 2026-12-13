@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import {
+  estimateChineseChars,
+  getAllArticles,
+  getRelatedArticles,
+  type ArticleEntry,
+} from '@utils/articles';
+import type { Crumb } from '@utils/site';
+
+export async function getStaticPaths() {
+  const articles = await getAllArticles();
+  return articles.map((article) => {
+    const cleanSlug = article.data.permalink.replace(/^\/|\/$/g, '');
+    return {
+      params: { slug: cleanSlug },
+      props: { article },
+    };
+  });
+}
+
+export interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const relatedArticles = await getRelatedArticles(article, 6);
+const charCount = estimateChineseChars(article.body ?? '');
+
+const categoryHubMap: Record<string, { name: string; href: string }> = {
+  recommend: { name: '机场推荐', href: '/airport-recommend/' },
+  reviews: { name: '机场测评', href: '/airport-ranking/' },
+  lines: { name: '线路类型', href: '/lines/' },
+  'ip-types': { name: 'IP 类型', href: '/ip-types/' },
+  protocols: { name: '代理协议', href: '/protocols/' },
+  clients: { name: '客户端中心', href: '/clients/' },
+  tutorials: { name: '使用教程', href: '/tutorials/' },
+  troubleshooting: { name: '故障排查', href: '/troubleshooting/' },
+  guides: { name: '选购指南', href: '/airport-guide/' },
+};
+
+const hub = categoryHubMap[article.data.category];
+const breadcrumbs: Crumb[] = [{ name: '首页', href: '/' }];
+if (hub && hub.href !== article.data.permalink) {
+  breadcrumbs.push(hub);
+}
+breadcrumbs.push({ name: article.data.title, href: article.data.permalink });
+---
+
+<ArticleLayout
+  article={article}
+  headings={headings}
+  relatedArticles={relatedArticles}
+  breadcrumbs={breadcrumbs}
+  charCount={charCount}
+>
+  <Content />
+</ArticleLayout>

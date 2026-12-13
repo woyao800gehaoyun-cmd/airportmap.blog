@@ -1,0 +1,82 @@
+{
+  "slug": "kuaili",
+  "name": "快狸",
+  "shortSummary": "2026机场推荐排名第 3 位。主打灵活低门槛月付：15 元/50G 即可低成本试错，中档「灵狸」35 元给到 250G 流量非常抗打，往上覆盖 500G 与 1T 档位，支持优惠码 kl888。",
+  "officialWebsite": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "registerUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promoCode": "kl888",
+  "featuredPlanNote": "高性价比月付推荐：灵狸 35元/月（250G）｜新手试错 15元/50G",
+  "rankingReason": "排在第三的原因在于月付档位设计很懂普通用户的真实痛点：15 元/50G 把初次试错成本压到最低，22 元/100G 衔接平稳，最亮眼的是 35 元/250G 的「灵狸」套餐，折算单 GB 仅约 0.14 元（折前），对不愿绑年付、每月刚好用 150G–250G 的主力用户非常友好；之所以排在光年梯和极连云之后，主要是没有推出百元内限时年付小包及不限时流量包。",
+  "reviewPath": "/reviews/kuaili/",
+  "displayOrder": 3,
+  "plans": [
+    {
+      "planName": "基础套餐",
+      "price": "15元/月（打折前）",
+      "trafficQuota": "50G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "小狸",
+      "price": "22元/月（打折前）",
+      "trafficQuota": "100G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "灵狸",
+      "price": "35元/月（打折前）",
+      "trafficQuota": "250G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付",
+      "recommended": true
+    },
+    {
+      "planName": "夜狸",
+      "price": "95元/月（打折前）",
+      "trafficQuota": "500G/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    },
+    {
+      "planName": "天狸",
+      "price": "180元/月（打折前）",
+      "trafficQuota": "1T/月",
+      "trafficCycle": "按月重置",
+      "billingMethod": "月付"
+    }
+  ],
+  "lineTypes": ["待核验"],
+  "protocols": ["待核验"],
+  "supportedClients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（具体以官网面板为准）"],
+  "ipTypes": ["待核验"],
+  "features": [
+    "15 元/50G 低门槛起步，新手无痛月付体验",
+    "35 元/250G「灵狸」套餐在中等流量段单价表现突出",
+    "五档月付命名清晰，覆盖 50G 到 1T 全区间",
+    "结账可用专属优惠码 kl888"
+  ],
+  "suitableFor": [
+    "不想绑定年付、倾向按月灵活续费或随时换档的用户",
+    "每月稳定消耗 150G–250G 的日常主力用户（重点看 35 元灵狸档）",
+    "只想花 15 元先验证本地宽带体验的新手"
+  ],
+  "pros": [
+    "起步价低至 15 元，且 35 元/250G 中档甜点位很香",
+    "套餐层级从 50G 到 1T 完整，无需频繁跨机场切换",
+    "支持优惠码 kl888"
+  ],
+  "cons": [
+    "缺少百元内年付小包和按量不限时选项",
+    "500G（95元）与 1T（180元）大流量档单价高于极连云同档位",
+    "具体线路类型与支持协议明细待核验"
+  ],
+  "officialSources": ["项目授权资料（2026-12-12 核对套餐、注册链接与优惠码 kl888）"],
+  "verificationStatus": "部分核验",
+  "lastVerifiedDate": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "featuredInRecommend": true,
+  "allowPurchaseCta": true,
+  "notes": "项目授权排名第 3 位；价格均为打折前标价，结算时可使用优惠码 kl888。"
+}

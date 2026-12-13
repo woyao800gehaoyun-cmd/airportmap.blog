@@ -1,0 +1,353 @@
+[
+  {
+    "keyword": "2026机场推荐",
+    "searchIntent": "寻找2026年可靠、结构清晰的机场推荐综合入口与选购标准",
+    "targetUrl": "/",
+    "pageType": "首页",
+    "primaryKeyword": "2026机场推荐",
+    "secondaryKeywords": ["机场推荐", "机场推荐2026", "机场品牌推荐", "稳定机场推荐"],
+    "internalLinkTargets": ["/airport-recommend/", "/ladder-recommend/", "/airport-ranking/", "/brands/", "/airport-guide/"]
+  },
+  {
+    "keyword": "机场推荐",
+    "searchIntent": "系统了解2026机场推荐评估维度、避坑方法、线路与协议选择",
+    "targetUrl": "/airport-recommend/",
+    "pageType": "核心支柱专题",
+    "primaryKeyword": "2026机场推荐",
+    "secondaryKeywords": ["机场推荐", "机场推荐2026", "机场哪个好", "稳定机场推荐", "性价比机场推荐", "高速机场推荐"],
+    "internalLinkTargets": ["/airport-ranking/", "/brands/", "/brands/compare/", "/lines/", "/protocols/", "/clients/"]
+  },
+  {
+    "keyword": "2026梯子推荐",
+    "searchIntent": "面向新手与日常用户的2026梯子推荐与使用路径指南",
+    "targetUrl": "/ladder-recommend/",
+    "pageType": "核心支柱专题",
+    "primaryKeyword": "2026梯子推荐",
+    "secondaryKeywords": ["梯子推荐", "梯子哪个好", "稳定梯子推荐", "电脑梯子推荐", "手机梯子推荐"],
+    "internalLinkTargets": ["/airport-recommend/", "/airport-guide/", "/clients/windows/", "/clients/ios/", "/clients/android/"]
+  },
+  {
+    "keyword": "机场排行榜",
+    "searchIntent": "查看多维度机场排行框架、展示顺序说明与客观对比维度",
+    "targetUrl": "/airport-ranking/",
+    "pageType": "排行榜专题",
+    "primaryKeyword": "机场排行榜",
+    "secondaryKeywords": ["机场排名", "机场评测", "机场对比", "稳定机场推荐"],
+    "internalLinkTargets": ["/brands/", "/brands/compare/", "/airport-recommend/", "/lines/"]
+  },
+  {
+    "keyword": "机场品牌推荐",
+    "searchIntent": "按线路、协议、客户端与核验状态检索机场品牌档案",
+    "targetUrl": "/brands/",
+    "pageType": "品牌数据库列表",
+    "primaryKeyword": "机场品牌大全",
+    "secondaryKeywords": ["机场品牌推荐", "机场评测", "机场资料库"],
+    "internalLinkTargets": ["/brands/compare/", "/airport-ranking/", "/airport-recommend/"]
+  },
+  {
+    "keyword": "机场对比",
+    "searchIntent": "横向对比不同机场品牌的套餐、计费方式、线路与协议支持",
+    "targetUrl": "/brands/compare/",
+    "pageType": "对比专题",
+    "primaryKeyword": "机场品牌对比指南",
+    "secondaryKeywords": ["机场对比", "机场哪个好", "机场评测"],
+    "internalLinkTargets": ["/brands/", "/airport-ranking/", "/tutorials/traffic-billing/"]
+  },
+  {
+    "keyword": "机场选择指南",
+    "searchIntent": "新手从零掌握机场购买流程、月付试错与防跑路策略",
+    "targetUrl": "/airport-guide/",
+    "pageType": "选购指南",
+    "primaryKeyword": "机场购买与选择指南",
+    "secondaryKeywords": ["机场选择指南", "机场购买指南", "新手机场选择", "性价比机场推荐"],
+    "internalLinkTargets": ["/airport-recommend/", "/tutorials/traffic-billing/", "/tutorials/subscription-import/", "/lines/"]
+  },
+  {
+    "keyword": "机场线路区别",
+    "searchIntent": "系统对比中转、BGP、直连、IPLC、IEPL 等线路类型原理与差异",
+    "targetUrl": "/lines/",
+    "pageType": "线路专题枢纽",
+    "primaryKeyword": "机场线路类型详解",
+    "secondaryKeywords": ["机场线路区别", "中转和直连哪个好", "BGP和普通线路区别"],
+    "internalLinkTargets": ["/lines/transit/", "/lines/bgp/", "/lines/direct/", "/lines/iplc/", "/lines/iepl/"]
+  },
+  {
+    "keyword": "中转机场",
+    "searchIntent": "了解中转机场与中转线路的工作原理、稳定性及与直连的差别",
+    "targetUrl": "/lines/transit/",
+    "pageType": "线路专题",
+    "primaryKeyword": "中转机场",
+    "secondaryKeywords": ["中转线路", "中转和直连哪个好"],
+    "internalLinkTargets": ["/lines/direct/", "/lines/bgp/", "/lines/iplc/", "/tutorials/line-selection/"]
+  },
+  {
+    "keyword": "BGP机场",
+    "searchIntent": "了解多线 BGP 入口如何优化三网跨网丢包与晚高峰延迟",
+    "targetUrl": "/lines/bgp/",
+    "pageType": "线路专题",
+    "primaryKeyword": "BGP机场",
+    "secondaryKeywords": ["BGP线路", "BGP和普通线路区别"],
+    "internalLinkTargets": ["/lines/transit/", "/lines/direct/", "/lines/"]
+  },
+  {
+    "keyword": "直连机场",
+    "searchIntent": "评估直连机场的成本优势与高峰期拥堵风险",
+    "targetUrl": "/lines/direct/",
+    "pageType": "线路专题",
+    "primaryKeyword": "直连机场",
+    "secondaryKeywords": ["直连线路", "中转和直连哪个好"],
+    "internalLinkTargets": ["/lines/transit/", "/lines/bgp/", "/tutorials/line-selection/"]
+  },
+  {
+    "keyword": "IPLC机场",
+    "searchIntent": "了解 IPLC 国际专线机场的传输特点、成本和与 IEPL 的区别",
+    "targetUrl": "/lines/iplc/",
+    "pageType": "线路专题",
+    "primaryKeyword": "IPLC机场",
+    "secondaryKeywords": ["专线机场", "IPLC和IEPL线路区别"],
+    "internalLinkTargets": ["/lines/iepl/", "/lines/transit/", "/lines/"]
+  },
+  {
+    "keyword": "IEPL机场",
+    "searchIntent": "了解 IEPL 以太网专线机场的技术特性及与 IPLC 的对比",
+    "targetUrl": "/lines/iepl/",
+    "pageType": "线路专题",
+    "primaryKeyword": "IEPL机场",
+    "secondaryKeywords": ["专线机场", "IPLC和IEPL线路区别"],
+    "internalLinkTargets": ["/lines/iplc/", "/lines/bgp/", "/lines/"]
+  },
+  {
+    "keyword": "机场IP类型怎么选择",
+    "searchIntent": "区分原生 IP、住宅 IP、家宽 IP 与机房 IP 的概念与适用边界",
+    "targetUrl": "/ip-types/",
+    "pageType": "IP专题枢纽",
+    "primaryKeyword": "机场IP类型怎么选择",
+    "secondaryKeywords": ["原生IP和住宅IP区别", "原生IP", "住宅IP", "机房IP"],
+    "internalLinkTargets": ["/ip-types/native/", "/ip-types/residential/", "/ip-types/home-broadband/", "/ip-types/datacenter/"]
+  },
+  {
+    "keyword": "原生IP机场",
+    "searchIntent": "理解原生 IP 的注册归属定义、核验方式与常见宣传陷阱",
+    "targetUrl": "/ip-types/native/",
+    "pageType": "IP专题",
+    "primaryKeyword": "原生IP机场",
+    "secondaryKeywords": ["原生IP", "原生IP和住宅IP区别"],
+    "internalLinkTargets": ["/ip-types/residential/", "/ip-types/datacenter/", "/ip-types/"]
+  },
+  {
+    "keyword": "住宅IP机场",
+    "searchIntent": "了解住宅 IP 的 ISP ASN 属性、风控特点与合理使用预期",
+    "targetUrl": "/ip-types/residential/",
+    "pageType": "IP专题",
+    "primaryKeyword": "住宅IP机场",
+    "secondaryKeywords": ["住宅IP", "原生IP和住宅IP区别"],
+    "internalLinkTargets": ["/ip-types/home-broadband/", "/ip-types/native/", "/ip-types/"]
+  },
+  {
+    "keyword": "家宽IP机场",
+    "searchIntent": "了解家庭宽带 IP 出口的带宽限制、动态 IP 特征与识别方法",
+    "targetUrl": "/ip-types/home-broadband/",
+    "pageType": "IP专题",
+    "primaryKeyword": "家宽IP机场",
+    "secondaryKeywords": ["家庭宽带IP", "住宅IP"],
+    "internalLinkTargets": ["/ip-types/residential/", "/ip-types/datacenter/", "/ip-types/"]
+  },
+  {
+    "keyword": "机房IP",
+    "searchIntent": "了解数据中心/机房 IP 在主流机场中的占比、速度优势与风控特点",
+    "targetUrl": "/ip-types/datacenter/",
+    "pageType": "IP专题",
+    "primaryKeyword": "机房IP与数据中心IP",
+    "secondaryKeywords": ["机房IP", "数据中心IP"],
+    "internalLinkTargets": ["/ip-types/native/", "/ip-types/residential/", "/ip-types/"]
+  },
+  {
+    "keyword": "代理协议区别",
+    "searchIntent": "横向对比 SS、SSR、V2Ray、Trojan、VLESS、sing-box 的原理与兼容生态",
+    "targetUrl": "/protocols/",
+    "pageType": "协议专题枢纽",
+    "primaryKeyword": "代理协议区别",
+    "secondaryKeywords": ["SS和V2Ray哪个好", "Trojan和V2Ray区别"],
+    "internalLinkTargets": ["/protocols/ss/", "/protocols/ssr/", "/protocols/v2ray/", "/protocols/trojan/", "/protocols/vless/", "/protocols/sing-box/"]
+  },
+  {
+    "keyword": "SS机场",
+    "searchIntent": "了解 Shadowsocks (SS) 协议的加密演进与客户端兼容性",
+    "targetUrl": "/protocols/ss/",
+    "pageType": "协议专题",
+    "primaryKeyword": "SS机场",
+    "secondaryKeywords": ["Shadowsocks", "SS和V2Ray哪个好"],
+    "internalLinkTargets": ["/protocols/ssr/", "/protocols/v2ray/", "/clients/clash-verge/"]
+  },
+  {
+    "keyword": "SSR机场",
+    "searchIntent": "了解 ShadowsocksR 的历史背景、维护状态与向新协议迁移方法",
+    "targetUrl": "/protocols/ssr/",
+    "pageType": "协议专题",
+    "primaryKeyword": "SSR机场",
+    "secondaryKeywords": ["ShadowsocksR", "代理协议区别"],
+    "internalLinkTargets": ["/protocols/ss/", "/protocols/trojan/", "/protocols/"]
+  },
+  {
+    "keyword": "V2Ray机场",
+    "searchIntent": "理解 V2Ray / VMess 协议的传输组合、时间校准要求与客户端配置",
+    "targetUrl": "/protocols/v2ray/",
+    "pageType": "协议专题",
+    "primaryKeyword": "V2Ray机场",
+    "secondaryKeywords": ["V2Ray", "VMess", "SS和V2Ray哪个好"],
+    "internalLinkTargets": ["/protocols/vless/", "/protocols/trojan/", "/clients/v2rayn/", "/clients/v2rayng/"]
+  },
+  {
+    "keyword": "Trojan机场",
+    "searchIntent": "了解 Trojan 协议的 TLS 伪装机制、性能特点与 V2Ray 对比",
+    "targetUrl": "/protocols/trojan/",
+    "pageType": "协议专题",
+    "primaryKeyword": "Trojan机场",
+    "secondaryKeywords": ["Trojan", "Trojan和V2Ray区别"],
+    "internalLinkTargets": ["/protocols/v2ray/", "/protocols/vless/", "/clients/shadowrocket/"]
+  },
+  {
+    "keyword": "VLESS",
+    "searchIntent": "了解 VLESS 协议的精简架构与 XTLS/REALITY 支持要求",
+    "targetUrl": "/protocols/vless/",
+    "pageType": "协议专题",
+    "primaryKeyword": "VLESS协议指南",
+    "secondaryKeywords": ["VLESS", "V2Ray", "代理协议区别"],
+    "internalLinkTargets": ["/protocols/v2ray/", "/protocols/sing-box/", "/clients/v2rayn/"]
+  },
+  {
+    "keyword": "sing-box",
+    "searchIntent": "了解 sing-box 通用代理内核的协议兼容能力与多平台部署",
+    "targetUrl": "/protocols/sing-box/",
+    "pageType": "协议专题",
+    "primaryKeyword": "sing-box协议与内核指南",
+    "secondaryKeywords": ["sing-box", "sing-box机场", "代理协议区别"],
+    "internalLinkTargets": ["/clients/sing-box/", "/clients/linux/", "/protocols/"]
+  },
+  {
+    "keyword": "Windows机场",
+    "searchIntent": "选择并配置适合 Windows 系统的机场代理客户端",
+    "targetUrl": "/clients/windows/",
+    "pageType": "客户端平台专题",
+    "primaryKeyword": "Windows机场客户端指南",
+    "secondaryKeywords": ["Windows机场", "机场Windows客户端", "Windows代理客户端", "Windows机场推荐", "Clash机场"],
+    "internalLinkTargets": ["/clients/clash-verge/", "/clients/clash-meta/", "/clients/clash-for-windows/", "/clients/v2rayn/"]
+  },
+  {
+    "keyword": "Clash Verge机场",
+    "searchIntent": "学习 Clash Verge (Rev) 在桌面端的安装、订阅导入与规则模式",
+    "targetUrl": "/clients/clash-verge/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Clash Verge使用教程",
+    "secondaryKeywords": ["Clash Verge机场", "Clash机场", "Windows代理客户端"],
+    "internalLinkTargets": ["/clients/clash-meta/", "/clients/windows/", "/tutorials/subscription-import/"]
+  },
+  {
+    "keyword": "Clash Meta机场",
+    "searchIntent": "了解 Clash Meta (mihomo) 内核的新协议支持与配置要点",
+    "targetUrl": "/clients/clash-meta/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Clash Meta使用教程",
+    "secondaryKeywords": ["Clash Meta机场", "Clash机场", "VLESS"],
+    "internalLinkTargets": ["/clients/clash-verge/", "/protocols/vless/", "/clients/windows/"]
+  },
+  {
+    "keyword": "Clash for Windows机场",
+    "searchIntent": "核实 Clash for Windows 停更现状、安全注意与平滑迁移方案",
+    "targetUrl": "/clients/clash-for-windows/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Clash for Windows历史版本与兼容指南",
+    "secondaryKeywords": ["Clash for Windows机场", "Clash机场", "Windows代理客户端"],
+    "internalLinkTargets": ["/clients/clash-verge/", "/clients/clash-meta/", "/clients/windows/"]
+  },
+  {
+    "keyword": "V2RayN机场",
+    "searchIntent": "掌握 V2RayN 订阅更新、内核切换与分流路由配置",
+    "targetUrl": "/clients/v2rayn/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "V2RayN使用教程",
+    "secondaryKeywords": ["V2RayN机场", "v2rayN订阅", "Windows代理客户端"],
+    "internalLinkTargets": ["/clients/windows/", "/protocols/v2ray/", "/tutorials/subscription-import/"]
+  },
+  {
+    "keyword": "Mac机场",
+    "searchIntent": "选择并配置 macOS 平台的 Clash 与 V2Ray 机场客户端",
+    "targetUrl": "/clients/mac/",
+    "pageType": "客户端平台专题",
+    "primaryKeyword": "Mac机场客户端指南",
+    "secondaryKeywords": ["Mac机场", "机场Mac客户端", "macOS机场", "Mac代理客户端", "Mac机场订阅", "Mac Clash客户端", "Mac V2Ray客户端"],
+    "internalLinkTargets": ["/clients/clash-verge/", "/clients/stash/", "/tutorials/subscription-import/"]
+  },
+  {
+    "keyword": "Android机场",
+    "searchIntent": "了解安卓手机机场客户端选择、分应用代理与后台保活设置",
+    "targetUrl": "/clients/android/",
+    "pageType": "客户端平台专题",
+    "primaryKeyword": "Android机场客户端指南",
+    "secondaryKeywords": ["Android机场", "安卓机场", "机场安卓客户端", "安卓梯子推荐", "Android代理客户端", "安卓Clash机场"],
+    "internalLinkTargets": ["/clients/v2rayng/", "/clients/clash-meta/", "/tutorials/subscription-import/"]
+  },
+  {
+    "keyword": "v2rayNG机场",
+    "searchIntent": "学习 v2rayNG 导入机场订阅、设置路由分流与延迟测试",
+    "targetUrl": "/clients/v2rayng/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "v2rayNG使用教程",
+    "secondaryKeywords": ["v2rayNG机场", "v2rayNG订阅", "安卓机场"],
+    "internalLinkTargets": ["/clients/android/", "/protocols/v2ray/", "/troubleshooting/subscription-failed/"]
+  },
+  {
+    "keyword": "iOS机场",
+    "searchIntent": "对比 iPhone 平台 Shadowrocket、Quantumult X 与 Stash 客户端",
+    "targetUrl": "/clients/ios/",
+    "pageType": "客户端平台专题",
+    "primaryKeyword": "iOS机场客户端指南",
+    "secondaryKeywords": ["iOS机场", "iPhone机场", "机场iPhone客户端", "iOS代理客户端", "苹果机场客户端"],
+    "internalLinkTargets": ["/clients/shadowrocket/", "/clients/quantumult-x/", "/clients/stash/"]
+  },
+  {
+    "keyword": "Shadowrocket机场",
+    "searchIntent": "掌握小火箭 Shadowrocket 订阅导入、分流配置与常见问题处理",
+    "targetUrl": "/clients/shadowrocket/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Shadowrocket使用教程",
+    "secondaryKeywords": ["小火箭机场", "Shadowrocket机场", "Shadowrocket订阅", "iOS机场"],
+    "internalLinkTargets": ["/clients/ios/", "/clients/stash/", "/tutorials/subscription-import/"]
+  },
+  {
+    "keyword": "Quantumult X机场",
+    "searchIntent": "学习 Quantumult X 订阅解析、策略组与重写规则基础",
+    "targetUrl": "/clients/quantumult-x/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Quantumult X使用教程",
+    "secondaryKeywords": ["Quantumult X机场", "iOS机场", "苹果机场客户端"],
+    "internalLinkTargets": ["/clients/ios/", "/clients/shadowrocket/", "/clients/stash/"]
+  },
+  {
+    "keyword": "Stash机场",
+    "searchIntent": "了解 Stash 对 Clash 配置文件的原生兼容与 iOS/macOS 同步配置",
+    "targetUrl": "/clients/stash/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "Stash使用教程",
+    "secondaryKeywords": ["Stash机场", "iOS机场", "Mac Clash客户端"],
+    "internalLinkTargets": ["/clients/ios/", "/clients/mac/", "/clients/clash-verge/"]
+  },
+  {
+    "keyword": "Linux机场",
+    "searchIntent": "在 Linux 桌面与命令行环境配置机场订阅与系统级代理",
+    "targetUrl": "/clients/linux/",
+    "pageType": "客户端平台专题",
+    "primaryKeyword": "Linux机场客户端指南",
+    "secondaryKeywords": ["Linux机场", "Linux代理客户端", "Linux机场订阅", "Linux代理配置", "Linux客户端教程"],
+    "internalLinkTargets": ["/clients/sing-box/", "/clients/clash-verge/", "/protocols/sing-box/"]
+  },
+  {
+    "keyword": "sing-box使用教程",
+    "searchIntent": "掌握 sing-box 配置文件结构、TUN 模式与多平台部署步骤",
+    "targetUrl": "/clients/sing-box/",
+    "pageType": "客户端教程",
+    "primaryKeyword": "sing-box使用教程",
+    "secondaryKeywords": ["sing-box机场", "Linux代理配置", "sing-box"],
+    "internalLinkTargets": ["/clients/linux/", "/protocols/sing-box/", "/tutorials/client-compatibility/"]
+  }
+]

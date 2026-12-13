@@ -1,0 +1,132 @@
+---
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { SITE, canonicalUrl, buildOrganizationJsonLd, buildWebSiteJsonLd } from '@utils/site';
+import '@styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  jsonLd?: Record<string, unknown>[];
+  showProgress?: boolean;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  robots = 'index, follow',
+  ogType = 'website',
+  publishedAt,
+  updatedAt,
+  jsonLd = [],
+  showProgress = true,
+  pagefindIgnore = false,
+} = Astro.props;
+
+const canonical = canonicalUrl(canonicalPath);
+const ogImage = `${SITE.url}/images/og-default.svg`;
+const allSchemas = [
+  buildOrganizationJsonLd(),
+  buildWebSiteJsonLd(),
+  ...jsonLd.filter(Boolean),
+];
+
+const bingVerify = import.meta.env.PUBLIC_BING_VERIFICATION || '';
+const googleVerify = import.meta.env.PUBLIC_GOOGLE_VERIFICATION || '';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} RSS 订阅`}
+      href="/rss.xml"
+    />
+
+    {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
+    {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
+
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+    {updatedAt && <meta property="article:modified_time" content={updatedAt} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <slot name="head" />
+  </head>
+  <body>
+    {showProgress && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : true}>
+      <slot />
+    </main>
+    <Footer />
+
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="回到顶部"
+      title="回到顶部"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script is:inline>
+      (function () {
+        const progress = document.getElementById('reading-progress');
+        const backTop = document.getElementById('back-to-top');
+        const updateScroll = () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          if (progress && docHeight > 0) {
+            const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            progress.style.width = pct + '%';
+          }
+          if (backTop) {
+            if (scrollTop > 360) backTop.classList.add('visible');
+            else backTop.classList.remove('visible');
+          }
+        };
+        window.addEventListener('scroll', updateScroll, { passive: true });
+        updateScroll();
+        if (backTop) {
+          backTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

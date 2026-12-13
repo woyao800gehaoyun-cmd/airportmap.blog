@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '隐私政策', href: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="隐私政策｜机场地图（airportmap.blog）"
+  description="机场地图（airportmap.blog）隐私政策：说明静态站点的日志处理、本地搜索机制与第三方外链跳转隐私提示。"
+  canonicalPath="/privacy/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge">合规文档</span>
+        <h1>隐私政策</h1>
+        <div class="article-meta"><span>生效与更新日期：2026-12-12</span></div>
+      </header>
+      <div class="prose">
+        <h2>一、信息收集说明</h2>
+        <p>
+          机场地图（<code>airportmap.blog</code>）为纯静态内容网站，不提供用户账号注册、在线支付或订阅托管服务，也不主动收集您的姓名、手机号、电子邮箱或代理订阅链接。
+        </p>
+        <h2>二、站内搜索与浏览器本地状态</h2>
+        <p>
+          本站全站搜索功能基于 Pagefind 静态索引在您的浏览器本地完成匹配，您的搜索关键词不会提交至自建后端数据库。
+        </p>
+        <h2>三、托管基础设施与第三方链接</h2>
+        <p>
+          本站部署于 Cloudflare Pages，基础网络层可能按行业惯例记录标准 HTTP 访问日志用于安全防护与防 DDoS。若您通过本站外部链接访问第三方服务商网站，请留意目标站点的独立隐私政策。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

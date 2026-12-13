@@ -1,0 +1,88 @@
+---
+import { canShowPurchaseCta, type AirportBrand } from '@utils/airports';
+
+export interface Props {
+  airports: AirportBrand[];
+}
+
+const { airports } = Astro.props;
+---
+
+<div class="table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>排名</th>
+        <th>品牌名称</th>
+        <th>主打 / 首推套餐（打折前）</th>
+        <th>起步月付</th>
+        <th>专属优惠码</th>
+        <th>档位数</th>
+        <th>排名核心原因</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {airports.map((brand, idx) => {
+        const featured = brand.plans.find((p) => p.recommended) ?? brand.plans[0];
+        const monthlyFirst =
+          brand.plans.find((p) => p.billingMethod.includes('月付')) ?? brand.plans[0];
+        const showCta = canShowPurchaseCta(brand);
+        return (
+          <tr>
+            <td><strong>#{idx + 1}</strong></td>
+            <td style="white-space:nowrap;">
+              <strong>
+                <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+              </strong>
+            </td>
+            <td style="min-width:170px;">
+              <strong>{featured?.planName}</strong>
+              <div style="font-size:0.82rem;color:var(--text-muted);">
+                {featured?.price} · {featured?.trafficQuota}
+              </div>
+            </td>
+            <td style="white-space:nowrap;">
+              {monthlyFirst ? `${monthlyFirst.price.replace('（打折前）', '')} / ${monthlyFirst.trafficQuota}` : '待核验'}
+            </td>
+            <td style="white-space:nowrap;">
+              {brand.promoCode ? (
+                <code style="background:#e0f2fe;color:#0369a1;padding:3px 7px;border-radius:6px;font-weight:700;">
+                  {brand.promoCode}
+                </code>
+              ) : (
+                '—'
+              )}
+            </td>
+            <td style="white-space:nowrap;">{brand.plans.length} 档</td>
+            <td style="min-width:220px;font-size:0.85rem;color:var(--text-secondary);">
+              {brand.featuredPlanNote || brand.shortSummary}
+            </td>
+            <td style="white-space:nowrap;">
+              {brand.reviewPath && (
+                <>
+                  <a href={brand.reviewPath}>测评</a>
+                  {' · '}
+                </>
+              )}
+              <a href={`/brands/${brand.slug}/`}>详情</a>
+              {showCta && (
+                <>
+                  {' · '}
+                  <a
+                    href={brand.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    style="font-weight:700;"
+                  >
+                    官网注册
+                  </a>
+                </>
+              )}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

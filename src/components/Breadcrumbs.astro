@@ -1,0 +1,24 @@
+---
+import type { Crumb } from '@utils/site';
+
+export interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="面包屑导航">
+  {items.map((item, idx) => (
+    <>
+      {idx > 0 && <span aria-hidden="true">/</span>}
+      {idx < items.length - 1 ? (
+        <a href={item.href}>{item.name}</a>
+      ) : (
+        <span aria-current="page" style="color:var(--text-primary);font-weight:600;">
+          {item.name}
+        </span>
+      )}
+    </>
+  ))}
+</nav>

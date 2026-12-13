@@ -1,0 +1,67 @@
+---
+import { getRecommendedAirports } from '@utils/airports';
+import { getPopularArticles, type ArticleEntry } from '@utils/articles';
+
+export interface Props {
+  relatedArticles?: ArticleEntry[];
+}
+
+const { relatedArticles = [] } = Astro.props;
+const airports = getRecommendedAirports();
+const popularArticles = await getPopularArticles(6);
+---
+
+<aside class="sticky-sidebar right-sidebar" aria-label="推荐品牌与热门阅读">
+  <div class="sidebar-card">
+    <h2 class="sidebar-title">2026机场推荐榜（Top {airports.length}）</h2>
+    <p style="margin:0 0 10px;font-size:0.78rem;color:var(--text-muted);">
+      统一品牌库实时同步，点品牌看档案，附专属优惠码。
+    </p>
+    <ul class="sidebar-list">
+      {airports.map((brand, idx) => (
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <a href={brand.reviewPath || `/brands/${brand.slug}/`} style="flex:1;font-weight:600;">
+            {idx + 1}. {brand.name}
+          </a>
+          {brand.promoCode && (
+            <span class="badge" style="font-size:0.7rem;font-family:var(--font-mono);">
+              {brand.promoCode}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <a href="/airport-ranking/" class="btn btn-secondary" style="flex:1;padding:7px 10px;font-size:0.82rem;">
+        完整榜单
+      </a>
+      <a href="/brands/compare/" class="btn btn-primary" style="flex:1;padding:7px 10px;font-size:0.82rem;">
+        横向对比
+      </a>
+    </div>
+  </div>
+
+  {relatedArticles.length > 0 && (
+    <div class="sidebar-card">
+      <h2 class="sidebar-title">相关阅读</h2>
+      <ul class="sidebar-list">
+        {relatedArticles.map((art) => (
+          <li>
+            <a href={art.data.permalink}>{art.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="sidebar-card">
+    <h2 class="sidebar-title">热门指南与测评</h2>
+    <ul class="sidebar-list">
+      {popularArticles.map((art) => (
+        <li>
+          <a href={art.data.permalink}>{art.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)｜机场地图"
+  description="您访问的页面不存在或已迁移，可通过导航栏或全站搜索查找 2026机场推荐、线路知识与客户端教程。"
+  canonicalPath="/404.html"
+  robots="noindex, follow"
+  pagefindIgnore={true}
+>
+  <div class="container page-shell">
+    <section class="article-surface" style="max-width:720px;margin:32px auto;text-align:center;">
+      <span class="badge badge-warn" style="margin-bottom:10px;">404 Not Found</span>
+      <h1 style="margin:0 0 12px;font-size:2rem;">未找到您访问的页面</h1>
+      <p style="margin:0 0 24px;color:var(--text-secondary);">
+        该链接可能已调整或拼写有误。您可以返回首页、进入机场品牌数据库，或直接搜索相关客户端与线路教程。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/airport-recommend/" class="btn btn-secondary">2026机场推荐</a>
+        <a href="/clients/" class="btn btn-secondary">客户端中心</a>
+        <a href="/search/" class="btn btn-secondary">全站搜索</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

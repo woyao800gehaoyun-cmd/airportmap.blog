@@ -1,0 +1,175 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import LeftSidebar, { type HeadingItem } from '@components/LeftSidebar.astro';
+import RightSidebar from '@components/RightSidebar.astro';
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+  canonicalUrl,
+  type Crumb,
+} from '@utils/site';
+import type { ArticleEntry } from '@utils/articles';
+
+export interface Props {
+  article: ArticleEntry;
+  headings: HeadingItem[];
+  relatedArticles: ArticleEntry[];
+  breadcrumbs: Crumb[];
+  charCount: number;
+}
+
+const { article, headings, relatedArticles, breadcrumbs, charCount } = Astro.props;
+const { data } = article;
+const url = canonicalUrl(data.permalink);
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildArticleJsonLd({
+    title: data.title,
+    description: data.description,
+    url,
+    publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
+    isBlogPosting: data.pageType !== 'pillar',
+  }),
+];
+
+const faqLd = buildFaqJsonLd(data.faqs);
+if (faqLd) schemas.push(faqLd);
+
+const howToLd = buildHowToJsonLd(data.title, data.description, data.howToSteps);
+if (howToLd) schemas.push(howToLd);
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = data.readingMinutes ?? Math.max(4, Math.ceil(charCount / 450));
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={data.permalink}
+  ogType="article"
+  publishedAt={data.publishedAt}
+  updatedAt={data.updatedAt}
+  jsonLd={schemas}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="three-col-layout">
+      <LeftSidebar headings={headings} currentPath={data.permalink} />
+
+      <article class="article-surface">
+        <header class="article-header">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span class="badge">{data.categoryLabel}</span>
+            <span class="badge badge-neutral">核心词：{data.primaryKeyword}</span>
+          </div>
+          <h1>{data.title}</h1>
+          <div class="article-meta">
+            <span>发布日期：{data.publishedAt}</span>
+            <span>最后更新：{data.updatedAt}</span>
+            <span>约 {charCount} 字 · 预计阅读 {readMinutes} 分钟</span>
+            <span>编审：机场地图技术编辑组</span>
+          </div>
+        </header>
+
+        <section class="answer-box" aria-label="核心结论摘要">
+          <div class="answer-box-label">核心结论速览</div>
+          <p style="margin:0;color:var(--text-primary);font-size:0.97rem;line-height:1.75;">
+            {data.directAnswer}
+          </p>
+        </section>
+
+        {tocHeadings.length > 0 && (
+          <details class="faq-item" style="margin-bottom:24px;background:var(--bg-subtle);" open>
+            <summary>文章目录（共 {tocHeadings.length} 节）</summary>
+            <ol style="margin:12px 0 0;padding-left:1.3em;font-size:0.9rem;">
+              {tocHeadings.map((h) => (
+                <li style={h.depth === 3 ? 'margin-left:14px;' : undefined}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {data.faqs.length > 0 && (
+          <section style="margin-top:36px;" aria-labelledby="article-faq-heading">
+            <h2 id="article-faq-heading" style="margin:0 0 16px;font-size:1.35rem;">
+              常见问题（FAQ）
+            </h2>
+            <div class="faq-list">
+              {data.faqs.map((faq) => (
+                <details class="faq-item">
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {data.references.length > 0 && (
+          <section
+            style="margin-top:34px;padding:18px;background:var(--bg-subtle);border-radius:12px;border:1px solid var(--border-color);"
+            aria-label="参考资料与核验依据"
+          >
+            <h2 style="margin:0 0 10px;font-size:1.05rem;">参考资料与核验依据</h2>
+            <ul style="margin:0;padding-left:1.3em;font-size:0.88rem;color:var(--text-secondary);">
+              {data.references.map((ref) => (
+                <li>{ref}</li>
+              ))}
+            </ul>
+            <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-muted);">
+              页面最后核对时间：{data.updatedAt}。如发现客户端版本或协议规范变动，可通过<a href="/corrections/">内容纠错页面</a>反馈。
+            </p>
+          </section>
+        )}
+
+        {data.tags.length > 0 && (
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span style="font-size:0.84rem;color:var(--text-muted);">标签：</span>
+            {data.tags.map((tag) => (
+              <span class="badge badge-neutral">{tag}</span>
+            ))}
+          </div>
+        )}
+
+        {relatedArticles.length > 0 && (
+          <section style="margin-top:36px;padding-top:24px;border-top:1px solid var(--border-color);">
+            <h2 style="margin:0 0 16px;font-size:1.25rem;">延伸阅读与相关专题</h2>
+            <div class="card-grid-2">
+              {relatedArticles.map((rel) => (
+                <a
+                  href={rel.data.permalink}
+                  class="surface-card"
+                  style="display:block;padding:16px;"
+                >
+                  <span class="badge" style="margin-bottom:8px;">
+                    {rel.data.categoryLabel}
+                  </span>
+                  <div style="font-weight:700;color:var(--text-primary);margin-bottom:6px;line-height:1.4;">
+                    {rel.data.title}
+                  </div>
+                  <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+                    {rel.data.description}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+
+      <RightSidebar relatedArticles={relatedArticles} />
+    </div>
+  </div>
+</BaseLayout>

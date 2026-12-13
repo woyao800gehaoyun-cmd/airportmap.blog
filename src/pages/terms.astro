@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '服务条款', href: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="服务条款｜机场地图（airportmap.blog）"
+  description="机场地图（airportmap.blog）网站使用条款、内容版权说明与合法合规使用约束。"
+  canonicalPath="/terms/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <div class="container page-shell">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="article-surface" style="max-width:920px;margin:0 auto;">
+      <header class="article-header">
+        <span class="badge">合规文档</span>
+        <h1>服务条款</h1>
+        <div class="article-meta"><span>生效与更新日期：2026-12-12</span></div>
+      </header>
+      <div class="prose">
+        <h2>一、内容性质与使用范围</h2>
+        <p>
+          本站发布的线路技术解析、协议原理、客户端配置文档及品牌资料整理均仅供网络技术学习、科研开发与跨区域合规信息检索参考。访问者应自觉遵守所在国家及地区的法律法规。
+        </p>
+        <h2>二、知识产权</h2>
+        <p>
+          除明确标注来源的开源项目名称（如 Clash Verge、mihomo、V2RayN、v2rayNG、sing-box 等）外，本站原创文章、结构化对照表与站点设计版权归机场地图所有。转载请注明出处并保留原文链接。
+        </p>
+        <h2>三、条款修订</h2>
+        <p>
+          随着技术演进与业务调整，本站保留随时更新本服务条款并在页面顶部标明更新日期的权利。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
