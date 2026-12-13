@@ -1,0 +1,66 @@
+name: Auto Submit IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for Cloudflare Pages deployment
+        run: sleep 75
+
+      - name: Submit live sitemap URLs to IndexNow
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const HOST = "airportmap.blog";
+            const publicDir = path.resolve("public");
+            const keyFile = fs.readdirSync(publicDir).find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
+            if (!keyFile) {
+              console.error("No 32-hex IndexNow key file found in public/");
+              process.exit(1);
+            }
+            const key = fs.readFileSync(path.join(publicDir, keyFile), "utf8").trim();
+            (async () => {
+              const keyRes = await fetch(`https://${HOST}/${keyFile}`);
+              if (!keyRes.ok) {
+                console.error(`Key file https://${HOST}/${keyFile} returned HTTP ${keyRes.status}`);
+                process.exit(1);
+              }
+              const smRes = await fetch(`https://${HOST}/sitemap-0.xml`);
+              if (!smRes.ok) {
+                console.error(`Sitemap returned HTTP ${smRes.status}`);
+                process.exit(1);
+              }
+              const xml = await smRes.text();
+              const urlList = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim()).filter(Boolean);
+              if (urlList.length === 0) {
+                console.error("No URLs found in live sitemap-0.xml");
+                process.exit(1);
+              }
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({
+                  host: HOST,
+                  key,
+                  keyLocation: `https://${HOST}/${keyFile}`,
+                  urlList,
+                }),
+              });
+              console.log(`Submitted ${urlList.length} URLs -> HTTP ${res.status} ${res.statusText}`);
+              if (!res.ok) {
+                console.error(await res.text());
+                process.exit(1);
+              }
+            })();
+          '
